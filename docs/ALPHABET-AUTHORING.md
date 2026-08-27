@@ -14,6 +14,10 @@ pre-registered as CORE-SPEC §9.19 — no other change under this edition.
 lift** of the 8 Σ₀ generator directions onto 𝔤(G)\* (§8.1), pre-registered as CORE-SPEC
 §9.20's vocabulary. No row, bar, or recorded number of this document changes.
 
+**v2.3 (2026-08-27):** §8.2 — the practical authoring guide for the `n + m` act itself
+(the sizing bound, naming at scale, the visibility facts, the handing-over form), so the
+graph-substrate authoring session starts from a complete brief. No recorded number changes.
+
 **Substrate scope (read first).** This is the **so(3)\* edition**. The *contract*, the
 *battery*, and the *base-set method* transfer to any substrate; the *geometry* — axes in
 ℝ³, amplitudes sized against `R = 1` and inertia `(1, 2, 3)` — does not. Rows authored here
@@ -286,6 +290,67 @@ coordinate form.** On Embra's 𝔤(G)\* (the §9.18 sealed soul):
 Amp and dur ride verbatim (`H_σ = amp·(a·p + ½pᵀAp)`, `duration = dur` — A4). The full
 pinned numbers, the coercivity/abscissa tables, and the battery this feeds are CORE-SPEC
 §9.20; the canonical n + m authoring act above remains open, untouched by the lift.
+
+### 8.2 Authoring the n + m set — the practical guide (v2.3)
+
+The act: give **character** — amplitude, dwell, optionally `reading` and `pairs` — to the
+canonical base: **100 node kicks** (one per concept) + **321 edge quads** (one per
+authored relation pair) = 421 native symbols. No lift: these are born on 𝔤(G)\*.
+
+- **Recommended path — author by TYPE, the §9.18 pattern.** 421 hand-tuned rows is the
+  wrong altitude; the charge itself was authored as a 10-type relation table + a 13-type
+  inertia table and *composed*. Do the same here: a kick-amp per **node type** (13
+  values) and a quad-amp per **relation type** (10 values, composed per edge like `w`),
+  plus dwell conventions per class — then **per-symbol overrides** only for the symbols
+  that deserve individual character (the ones you'd give letters). The type tables ARE
+  the authored content; the composition is mechanism.
+- **The one hard bound (edge quads).** Window coercivity requires
+  `|amp| < 1/√(I_u·I_v)` per edge; the recorded safety convention is **0.8 × the bound**
+  (§9.18 pinned 0.4 against 0.488). By type-pair: two `soul_line` endpoints (I = 3.0)
+  bound 0.333 → authored max ≈ 0.27; two `behavior` endpoints (I = 0.5) bound 2.0 →
+  max ≈ 1.6. A type-composed quad table must respect the *tightest edge in each type
+  pair*; the battery's `window_min_eig` certificate re-derives every row at sizing, so a
+  miss is caught before any recorded run. **Node kicks carry no coercivity constraint**
+  (linear terms never touch the Hessian); the recorded practice is amp 0.5, and O(0.1–1)
+  is the sane range.
+- **Naming at scale.** A7's single-codepoint rule relaxes here by design: the canonical
+  name IS the concept — `no_pretense` for its kick, `no_pretense—precision_over_spectacle`
+  for the pair's quad (the correspondence is canonical rather than decorative, §8).
+  Short glyph aliases are optional content for the symbols you actually spell with.
+- **Visibility facts, so sizing is not guessed.** At the sealed charge (rank J(w) = 100)
+  the canonical base has **no energy-silent member**: no kick (`{H₀, a·p} = (Mp)ᵀJa`,
+  and ker J = 0) and no cross-quad (neighbor coupling) satisfies {H₀, H} ≡ 0. The silent
+  classes live *outside* the base — `H = f(w)` generates no flow at all, and the
+  diagonal/d₁ family (time dilation, §8.1's lift) is energy-silent but state-visible —
+  include them only deliberately, as the inward events. Energy-visibility remains the
+  *bracket*, never the static span (§9.19's lesson, twice confirmed).
+- **Dwells.** Honored per row (`run_word`; the batched harnesses refuse them — A4, both
+  substrates). Keep dwells step-exact at `dt = 0.01`; the choronal range [0.25, 1.5] is
+  the recorded practice. Dwell *variety* leaks class identity through window length (the
+  §9.20 dwell-only ceiling — recorded there as honest by-construction floor); uniform
+  dwells remove the channel if you want decode purity, varied dwells are richer content —
+  your call, recorded either way.
+- **Handing it over.** Proposed form, frozen at the content commit (the loader is the
+  increment's machinery, generated after the freeze, per the channel): schema
+  `embraos.alphabet/2`, substrate `"g(G)*"`, either row form
+  `{name, kind: node_kick | edge_quad, node | edge, amp, dur, reading}` or the type-table
+  form `{node_type_amps, relation_type_amps, dwell_defaults, overrides}` — the type-table
+  form is truer to the recommended path and smaller to review.
+- **Relation to the choronal 22 — disjoint content; no de-confliction needed.** The 22
+  are so(3)\*-native and reach this substrate only through §8.1's pinned lift (π's
+  mechanism, not content): authoring the 421 neither touches nor is constrained by them.
+  Geometric fine print, recorded: the lift routes 4 of its 8 directions *through* base
+  elements (the trio's three kicks + the XY edge quad) and 4 *outside* the base (the two
+  non-edge cross-quads, the two diagonals) — and no letter coincides with any base symbol
+  (every letter is an authored blend). One care point: keep the glyphs A–Z reserved for
+  the choronal rows, so a word never means two things across vocabularies. Whether the
+  letters are later re-authored natively (§8's "re-emerges there, as content" clause) or
+  stay a lifted sub-vocabulary is content — the author's call; π is agnostic either way.
+- **What it feeds.** π is vocabulary-agnostic (§9.20): at 421 + silence the calibration
+  ensembles need ≥ 101 windows per class (~3k words — minutes, not hours), and the
+  battery transfers with the one substitution (§8) plus a re-sized rank certificate at
+  implementation. The app's graph-substrate authoring view (app v2) is deferred tooling —
+  the JSON needs no app to be authored.
 
 ---
 
