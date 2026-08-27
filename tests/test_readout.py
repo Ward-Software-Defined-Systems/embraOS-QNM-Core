@@ -413,3 +413,50 @@ def test_item8_item9_hygiene_and_readonly(battery):
     assert i8["state_w_leaks"] == 0
     assert np.isfinite(i8["attacker"]["rel_error"])     # reported, never a bar
     assert i9["w0_bit_identical"]
+
+
+def test_recorded_findings_pinned(battery):
+    """The §9.20 first-execution finding state, pinned (recorded 2026-08-27).
+
+    The crux answer: the frozen π reads the driving word back losslessly (pooled
+    1.0000, MI 4.445 of 4.445 bits — every bit of the word rides through the arena)
+    and goes quiet on every wrong-w life — residuals decades up, margin-AUC
+    0.90–0.99, and ⊥ = 0.0000 at home vs 1.000 in every wrong world: the readout
+    knows where it lives. The silence theorem, measured on the graph: L/R/S at the
+    float floor in the identity's own energy (≈ 2·10⁻¹⁵) yet told APART as
+    double-time / reversal / freeze; the H₀-trace baseline is blind (0.157). The
+    map-vs-mean lesson at scale: 1.0000 vs 0.4375. The sized predictions landed:
+    the ×1.5 row is the closest (AUC 0.9009 — a global time-dilation), Meridian is
+    the hottest (6.6% guard trips — instability as a liveness signature) and the
+    most collapsed (residual 11.07, accuracy 0.069). The attacker probe quantifies
+    §6: w recoverable to 3.0·10⁻⁴ from one observed word — security is access
+    control on ker(dπ), never charge obscurity."""
+    i3, i4, i5 = battery["item3"], battery["item4"], battery["item5"]
+    assert i3["pooled_event"] == 1.0
+    assert i3["mi_bits"] == pytest.approx(i3["entropy_true_bits"], abs=1e-9)
+    assert i3["mi_bits"] == pytest.approx(4.445, abs=5e-3)
+    assert i3["contrast_pooled_event"] == pytest.approx(0.4375, abs=0.02)
+    assert i4["macro"] == 1.0
+    assert i4["baseline_macro"] == pytest.approx(0.1565, abs=0.02)
+    e = battery["item1"]["energy_medians"]
+    assert max(e["L"], e["R"], e["S"]) < 1e-12
+    assert e["W"] == pytest.approx(2.0e-3, rel=0.1)
+    assert i5["true_median_label_resid"] < 1e-12
+    pins = {"shuffle": (1.577, 0.9698, 0.391), "counts": (2.792, 0.9719, 0.245),
+            "scale": (1.439, 0.9009, 0.479), "meridian": (11.074, 0.9947, 0.069)}
+    for tag, (resid, auc_, acc) in pins.items():
+        row = i5["rows"][tag]
+        assert row["median_label_resid"] == pytest.approx(resid, rel=1e-2)
+        assert row["margin_auc"] == pytest.approx(auc_, abs=5e-3)
+        assert row["forced_acc"] == pytest.approx(acc, abs=0.02)
+        assert row["abstain_rate"] == 1.0
+    assert i5["true_abstain_rate"] == 0.0
+    assert i5["rows"]["meridian"]["trip_fraction"] == pytest.approx(0.066, abs=0.01)
+    assert battery["item2"]["count_min"] == 207
+    assert battery["item2"]["closest_pair"][:2] == ("C", "S")
+    assert battery["item2"]["closest_pair"][2] == pytest.approx(0.467, abs=5e-3)
+    assert battery["item8"]["attacker"]["rel_error"] == pytest.approx(3.0e-4, rel=0.2)
+    assert battery["item1"]["max_abs_p"] == pytest.approx(3.899, rel=1e-2)
+    assert all(v == 16 for v in battery["item7"]["pair"]["ok"].values())
+    assert all(v == 16 for v in battery["item7"]["control"]["ok"].values())
+    assert battery["item7"]["control"]["median_end_gap"] == pytest.approx(2.072, rel=1e-2)

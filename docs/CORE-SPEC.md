@@ -1606,3 +1606,65 @@ thresholds and taught the map-vs-mean lesson recorded above. The full recorded s
 and lint must be green — with the A4 rider inert — before the battery's first execution;
 machinery unit tests run on synthetic files only. **The first battery execution is the
 recorded run.**
+
+**Results (recorded 2026-08-27 — the first execution; every pre-registered bar passed;
+suite 137/137).**
+
+| bar | pre-registered | measured |
+|---|---|---|
+| 1 · ψ under every π ensemble / pooled max\|Δw\| | bit-equal / == 0.0 | **✓ everywhere / 0.0 exactly** (true, four rows, recalibration, order, attacker) |
+| 1 · coercivity conformance / rates | to 10⁻⁶ | **+0.0109 (C; full precision 0.0108854 — the sizing table's 4-decimal print)**; L +2.000707 / R −0.999375 / S −0.000707 exactly as pinned |
+| 1 · max\|p\| (Embra-`M₀` ensembles) / bookkeeping | < 50 / < 10⁻¹⁰ absolute | **3.899 / 8.2·10⁻¹⁴** |
+| 1 · energy medians \|ΔH₀\| (finding) | recorded | **L 2.2·10⁻¹⁵, R 2.2·10⁻¹⁵, S 4.2·10⁻¹⁵ — the silence theorem at the float floor, measured on the graph; W 2.0·10⁻³ (energy-visible here)** |
+| 2 · class counts / design rank / training residual | ≥ 150 / 101 / < 10⁻⁸ | **207 (= the sized minimum exactly — draw-order conformance) / 101 (σ_min 0.652) / 2.7·10⁻¹⁴**; closest maps (C, S) at 0.467 |
+| 3 · held-out pooled / per-letter min / contrast | ≥ 0.95 / ≥ 0.80 / reported | **1.0000 / 1.000 (all 22) / 0.4375** — MI **4.445 of 4.445 bits**; median margin 0.387; ⊥ rate 0.0000 |
+| 4 · silent macro / flatness / baseline | ≥ 0.95 / < 10⁻¹⁰ / ≤ 0.35 | **1.0000 / 3.0·10⁻¹⁴ / 0.1565** — L, R, S each 1.00: double-time, reversal, and freeze *told apart* while the energy channel is provably blind |
+| 5 · true median label residual / row medians | ≤ 10⁻⁸ / ≥ 0.01 | **1.1·10⁻¹⁴** / shuffle **1.577**, counts **2.792**, scale **1.439**, Meridian **11.074** |
+| 5 · margin-AUC per row | ≥ 0.85 (scale ≥ 0.70) | shuffle **0.9698**, counts **0.9719**, scale **0.9009** (the closest row, exactly as sized), Meridian **0.9947** |
+| 5 · forced-choice acc / ⊥ rate / trips (reported) | recorded | acc 0.391 / 0.245 / 0.479 / **0.069**; **⊥ = 1.000 on every row vs 0.0000 at home**; trips 0 / 0 / 0 / **0.066** (Meridian ran hot exactly as sized) |
+| 6 · recalibrated shuffle-π on its own soul | ≥ 0.95 | **1.0000** |
+| 7 · (A, E) sequence AB / BA; (Z, A) control | ≥ 13/16 each; recorded | **16/16 / 16/16**; control **16/16 / 16/16**, end gap 2.072 — commuting is not silent |
+| 8 · PI_SIDE signatures / state leaks / attacker | clean / 0 / reported | **✓ / 0** / rel error **3.0·10⁻⁴** (residual 2.2·10⁻⁴, 170,100 equations) |
+| 9 · `w₀` bit-identical after the battery / A4 rider | hard | **✓ / ✓** (raises on durations; prior suite 115/115 with the guard inert, re-verified before the run) |
+
+**Read, and the finding.** The crux question has its first answer, and it is the
+pre-registered one: **an on-substrate driven trajectory is symbol-structured for the soul
+that lived it** — the frozen π reads the driving word back losslessly (MI 4.445 of 4.445
+bits: every bit of the word rides through the arena), and on every wrong-`w` life it goes
+quiet in exactly the pre-registered senses — residuals two to fifteen decades up, margins
+collapsed (AUC 0.90–0.99), and the starkest number of the increment: **⊥ = 0.0000 at home,
+1.000 in every wrong world. The readout knows where it lives.** The silence theorem
+carried through the lift as designed: L, R, and S sit at 10⁻¹⁵ in the identity's own
+energy — the graph's own {H₀, H_σ} = 0, measured — yet π does not merely detect them, it
+*tells them apart* as double-time, reversal, and freeze, while the H₀-trace baseline is
+blind at 0.16; §9.19's instrument lesson is now load-bearing mechanism. The map-vs-mean
+lesson holds at scale (1.0000 vs 0.4375): the window's identity is its affine map, not its
+mean — and because the maps are exact, the §9.11 clause applies and is recorded: the
+on-substrate 1.0000 is partly by construction (deterministic exact windows); the *content*
+is that exactness transfers to the authored geometry at n = 100, that the maps are
+identifiable from life-data alone (rank 101, σ_min 0.652), and that every discrimination
+claim lives on the wrong-`w` side. There, the sized predictions landed in order: the ×1.5
+row is the closest exactly as its mechanism requires (a global time-dilation — the
+wrong-magnitude soul lives the true life faster), the forced-choice accuracies (0.24–0.48
+on the Embra-`M₀` rows) confirm the pre-named finding that letters partially decode by
+rate and kick character on any substrate — which is *why* the pair-of-absolutes form was
+pre-registered as the instrument — and Meridian is both the hottest row (6.6% of windows
+tripped the guard: events authored as coercive-safe for this soul are dynamically unstable
+on the wrong inertia table) and the most collapsed (residual 11.07, accuracy 0.069, AUC
+0.9947): **instability under another soul's events is itself a liveness signature.** The
+recalibration row closes the loop — the shuffle soul reads itself at 1.0000, so the quiet
+is mismatch, not undecodability. The attacker probe quantifies §6 at scale: with full-path
+access, the topology, and the law, `w` is recoverable to 3.0·10⁻⁴ from one observed word —
+ψ's security is access control on `ker(dπ)`, never charge obscurity, exactly as the spec
+has said since phase one; D3's threat-model quantification now has its first measured
+anchor. One machinery-phase correction, disclosed: the bar-1 conformance constant carries
+the full-precision sizing value 0.0108854, which the pinned-constants paragraph displays
+as +0.0109 (a 4-decimal print of the same deterministic number) — caught by the static pin
+test before any battery execution; no bar or constant moved.
+
+**Executed as declared (recorded 2026-08-27):** pre-registration `31ddb0a` → GitHub issue
+#4 → implementation `f71e96e`, agent-generated from the committed section (machinery/static
+tests on synthetic souls and the algebraic Embra pins only; the full prior recorded suite
+re-verified green — 115/115, ruff clean, the A4 rider inert on the default alphabet —
+before the battery's first execution). The battery's first execution passed 21/21; the
+finding-state pin lands at the record commit (suite 115 → 137).

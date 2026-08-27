@@ -135,19 +135,28 @@ The first *authored input content* arrives: the **choronal alphabet** — 22 sym
 
 *Left: per-symbol energy visibility at authored dwells — the pure ±d₁ triple sits decades below the flag by theorem, not smallness, while the bookkeeping maxima ride far beneath the physics. Middle: all 231 pairs distinguishable on a shared clock, the ±d₁ triple outlined. Right: the coefficient spectrum — rank 8, no ninth direction.*
 
-**Next:** the crux — the smallest trajectory→symbol readout `π`, reading the arena (never `w`): does an on-substrate driven trajectory produce *structured* symbol sequences where a wrong-`w` trajectory does not? The graph-substrate alphabet (`n + m` canonical symbols; [docs/ALPHABET-AUTHORING.md](docs/ALPHABET-AUTHORING.md) §8) is its input vocabulary; the driven-law reader (three-way conjunction vs a false-history replica) follows right behind.
+### The readout π — trajectories become symbols (CORE-SPEC §9.20)
+
+The crux, answered on this substrate: **an on-substrate driven trajectory is symbol-structured for the soul that lived it.** The authored choronal 22 drive the *graph* substrate through a pre-registered **lift** of their 8 generator directions (kicks and cross-quads on the house-pinned node trio; `d₁` globally onto the identity's own law direction `2.038·diag(1/I)` so the letters keep their lived rates — **L doubles time, R reverses it, S freezes it** — and `{H₀, H_σ} = 0` transfers as a theorem; the trio-local quad scale `s_q = 0.25` is coercivity-sized, the §9.18 discipline). π itself is the smallest readout the physics permits: each (letter, dwell) window is one exact affine map on the arena, so π **learns per-letter event maps from recorded `(p_start, p_end)` pairs** — never touching `w` (type-level, introspection-asserted) — and decodes by which learned map explains the step. Fourth use of the protocol (bars [`31ddb0a`](docs/CORE-SPEC.md) → [issue #4](https://github.com/Ward-Software-Defined-Systems/embraOS-QNM-Core/issues/4) → implementation), **every pre-registered bar green on the first execution**: the frozen π reads held-out driving words back losslessly (accuracy 1.0000, **MI 4.445 of 4.445 bits**; the disclosed by-construction caveat recorded), tells the energy-silent triple apart as double-time / reversal / freeze while an `H₀`-trace baseline is provably blind (0.16), and on every wrong-`w` life — shuffled, placeholder-counts, ×1.5, and Meridian — it goes quiet in the pre-registered senses: driven-label residuals two to fifteen decades up, margin-AUC 0.90–0.99, and **abstention 0.0000 at home vs 1.000 in every wrong world — the readout knows where it lives.** The shuffle soul recalibrated on its own recordings reads itself at 1.0000 (the quiet is mismatch, not undecodability); Meridian is both the hottest row (6.6% guard trips: events authored safe for this soul are unstable on the wrong inertia table — instability as a liveness signature) and the most collapsed (accuracy 0.069). The reported attacker probe quantifies §6 honestly: with full-path access and the law known, `w` is identifiable to `3·10⁻⁴` — identity's security is access control on the hidden complement, never charge obscurity.
+
+![the readout π meets the battery](sandbox/figures/readout_battery.png)
+
+*Left: held-out confusion — the diagonal is the whole story (pooled 1.0000, MI saturated; the mean-template contrast decodes 0.44). Middle: the four wrong-`w` rows — margins collapse and residuals blow up while forced-choice accuracy alone under-measures it (the pre-named rate-decoding finding). Right: the silent letters, told apart through the bracket at 10⁻¹⁴ energy flatness; the energy channel is blind.*
+
+**Next:** D6, the driven-law reader (increment 9): piecewise conservation against the *claimed* word — `H₀` flat in the gaps, `H₀ + H_σ` flat in the event windows — fusing the law arm with the memory arm, graded as the restored three-way conjunction against a replica claiming a **false history**, on the recording machinery π just built. (π's `H₀`-trace baseline was a control, not D6.) The `n + m` graph-substrate authoring act ([docs/ALPHABET-AUTHORING.md](docs/ALPHABET-AUTHORING.md) §8) stays open as content, feeding π's vocabulary when it lands.
 
 ### Reproduce
 
 ```bash
 uv sync --extra dev                     # add --extra learn for the jax MLP (phase two)
-uv run pytest                           # 115 tests: conservation · replica · graph invariants · dynamical · conjunction · holonomy · the Casimir toy · the 𝔤(G)* port · content & genesis · the authored alphabet (+ learned-H, skipped without jax)
+uv run pytest                           # 137 tests: conservation · replica · graph invariants · dynamical · conjunction · holonomy · the Casimir toy · the 𝔤(G)* port · content & genesis · the authored alphabet · the readout π (+ learned-H, skipped without jax)
 uv run python -m sandbox.demo           # phase one: the replica figure + headline numbers
 uv run python -m sandbox.demo_phase2    # phase two, end to end: static (fails) · dynamical · learned H_θ · conjunction · memory ζ; regenerates both figures
 uv run python -m sandbox.demo_casimir   # the input problem: ψ as a Casimir survives every word of Σ (§9.16); regenerates its figure
 uv run python -m sandbox.demo_graph_poisson  # the lift: the identity graph becomes the bracket (§9.17); regenerates its figure
 uv run python -m sandbox.demo_genesis   # content & genesis: the sealed authored charge (§9.18); regenerates its figure
 uv run python -m sandbox.demo_alphabet  # the authored alphabet vs the battery (§9.19); regenerates its figure
+uv run python -m sandbox.demo_readout   # the readout π: the lifted 22 decoded, wrong-w collapse (§9.20); regenerates its figure
 ```
 
 ### Module map (`sandbox/`)
@@ -161,7 +170,8 @@ uv run python -m sandbox.demo_alphabet  # the authored alphabet vs the battery (
 | `lie_poisson.py` | the `so(3)*` Casimir toy: Casimir-exact integrator · the input alphabet `Σ` (symbols = Hamiltonians, pure data) · words · solid-angle `ζ` · the §9.16 harnesses |
 | `graph_poisson.py` | 𝔤(G)*: the identity graph AS the bracket — graph-parametric loader (rank/index computed, never assumed) · write-locked `w` (the partition is mechanical) · exact affine stepper · per-edge `ζ ∈ ℝ^E` · `†` = graph surgery · the §9.17 harnesses · the §9.18 sealing (`load_soul`: authored weight tables + typed inertias), graded identity distance, the training guarantee |
 | `alphabet.py` | the authored-alphabet loader seam (`embraos.alphabet/1` → `blend` symbols; the app-mirror Σ₀ mapping) · the §9.19 battery, items 1–9 |
-| `demo.py` · `demo_phase2.py` · `demo_casimir.py` · `demo_graph_poisson.py` · `demo_genesis.py` · `demo_alphabet.py` | the six runnable results |
+| `readout.py` | π — the trajectory→symbol readout: the pinned lift (choronal 22 → 𝔤(G)\*) · window recording over the arena · learned per-letter affine event maps (`PI_SIDE`: no `w`, ever) · the wrong-`w` rows · the attacker probe · the §9.20 battery |
+| `demo.py` · `demo_phase2.py` · `demo_casimir.py` · `demo_graph_poisson.py` · `demo_genesis.py` · `demo_alphabet.py` · `demo_readout.py` | the seven runnable results |
 
 Lineage: the falsification program that earned this pivot is the (now-relic) [embraOS-QNM](https://github.com/Ward-Software-Defined-Systems/embraOS-QNM); the formal spine is the [Epoch Project](https://github.com/Ward-Software-Defined-Systems/Epoch-Project). The 1999 geometric seed is its own project: [Embra-5D-Framework](https://github.com/Ward-Software-Defined-Systems/Embra-5D-Framework).
 
