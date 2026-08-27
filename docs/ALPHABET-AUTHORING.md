@@ -10,11 +10,16 @@ amplitude conventions coincide).
 **v2.1 (2026-08-27):** the A4 duration scope is resolved (see §4) and the arrival addendum is
 pre-registered as CORE-SPEC §9.19 — no other change under this edition.
 
+**v2.2 (2026-08-27):** the first mechanism instance of intent transfer lands — the **pinned
+lift** of the 8 Σ₀ generator directions onto 𝔤(G)\* (§8.1), pre-registered as CORE-SPEC
+§9.20's vocabulary. No row, bar, or recorded number of this document changes.
+
 **Substrate scope (read first).** This is the **so(3)\* edition**. The *contract*, the
 *battery*, and the *base-set method* transfer to any substrate; the *geometry* — axes in
 ℝ³, amplitudes sized against `R = 1` and inertia `(1, 2, 3)` — does not. Rows authored here
 cannot be lifted to the graph substrate later; only their **intent** (name, semantic role,
-do/undo pairing, intensity, dwell) can. If the alphabet's semantic home is the identity
+do/undo pairing, intensity, dwell) can — and §8.1 now pins what mechanism-level intent
+transfer means for the *generator directions* themselves. If the alphabet's semantic home is the identity
 graph (one symbol per founding concept), author *there* — see §8 — and treat this document
 as the method's proving ground. Cross-ref: `GRAPH-ALGEBRA-PLANNING.md` D1–D5.
 
@@ -250,6 +255,37 @@ correspond to founding concepts, that correspondence is canonical rather than de
 Σ₀ above is the d = 3 shadow of that construction, and the battery (items 1–9) transfers
 with one substitution: the silent class becomes "`H` is a function of `w` alone." The ~22
 figure from v1 is retired at toy scale; if it re-emerges, it re-emerges *there*, as content.
+
+### 8.1 The pinned lift (v2.2 — the first intent-transfer instance; CORE-SPEC §9.20)
+
+Authored *rows* still do not lift; the 8 **generator directions** now do, by a pinned
+mechanism map whose principle is: **preserve each direction's lived invariant, not its
+coordinate form.** On Embra's 𝔤(G)\* (the §9.18 sealed soul):
+
+- `k₁, k₂, k₃` → node kicks on the house-pinned trio (`no_pretense`,
+  `precision_over_spectacle`, `always_becoming_never_finished`) — the §9.17 continuity
+  choice; `c₁₂, c₁₃, c₂₃` → cross-quads `H = c·p_u p_v` on the pinned pairs (XY is an
+  authored edge; XZ/YZ are not — legal quads, commuting bare kicks; recorded).
+- `d₁` → `2.038099·diag(1/I)`, **global**: the identity's own law direction. The
+  coefficient is §9.19's recorded relation, carried over so pure-d₁ rows keep their lived
+  *rates* (window flow = `(1 + 2.038099·amp·d₁)` × free flow) — and the silence theorem
+  `{H₀, H_{d₁}} = 0` transfers exactly. A traceless projection would break it: `|p|²` is
+  not a Casimir on the graph, so the faithful image of self-modulation is the `H₀`
+  direction itself.
+- `d₂` → the trio-local traceless diagonal Frobenius-⊥ to `diag(1/I)`'s trio restriction,
+  unit-normalized, first-nonzero-positive. d₁ global / the rest trio-local *is* the
+  semantics: self-modulation touches the whole self; the other seven directions are this
+  document's d = 3 shadow, embedded at the pinned trio.
+- **Third lift constant `s_q = 0.25`** on the trio-local quad directions only (kicks and
+  the d₁ rate factor unscaled): the flat leaves do not give §9.19's for-free boundedness
+  back — at raw authored amps 10 of 22 rows are non-coercive — so the trio-local scale is
+  sized by the §9.18 coercivity discipline at registration time (binding row N,
+  s\* = 0.288). Pure-d₁ rows are bounded by their rates (imaginary window spectra at any
+  rate), not by coercivity; recorded as the rate clause.
+
+Amp and dur ride verbatim (`H_σ = amp·(a·p + ½pᵀAp)`, `duration = dur` — A4). The full
+pinned numbers, the coercivity/abscissa tables, and the battery this feeds are CORE-SPEC
+§9.20; the canonical n + m authoring act above remains open, untouched by the lift.
 
 ---
 

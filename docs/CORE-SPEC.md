@@ -1364,3 +1364,245 @@ files only — one machinery test *expectation* was corrected in that phase (the
 sigma0 path is bit-zero and its bar stands; no bar or constant moved). The battery's first
 execution on the frozen file passed 21/21; the finding-state pin was added at the record
 commit (suite 93 → 115).
+
+---
+
+### 9.20 Increment 8 — π: the trajectory→symbol readout (pre-registered 2026-08-27; results pending)
+
+**The question.** The crux §3 has deferred since phase one: does an on-substrate driven
+trajectory produce *structured* symbol sequences where a wrong-`w` trajectory does not? π
+is the smallest trajectory→symbol readout on 𝔤(G)\*: it reads the p-arena — `p ∈ ℝ¹⁰⁰` and
+functionals of the recorded p-path (ζ ∈ ℝ³²¹ is computable from the path and the edge list
+alone) — and **never `w`**. Per §6's key/MAC bound the requirement is type-level: `w` stays
+in `ker(dπ)` — π is calibrated only on recorded arena trajectories and `w` is never an
+operand of any π-side function. It is *not* a secrecy claim: §6 already concedes a
+full-state copier wins, and bar 8 below measures exactly how identifiable `w` is from the
+arena path (security is access control on the hidden complement, never charge obscurity).
+π before D6 is William's recorded ordering (2026-07-30); this section answers only the
+readout question — the driven-law reader (D6: `H₀` flat in gaps, `H₀+H_σ` flat in event
+windows, grading the three-way conjunction against a false-history replica) is increment 9,
+and the energy-trace *baseline* inside bar 4 is a control, not D6. Language stays deferred
+(§8): π emits letters of the driving alphabet plus silence, not meanings.
+
+**The construction (each choice tagged; "decided" = William's call, this session).**
+
+- **Vocabulary (decided): the lifted choronal alphabet.** The frozen 22-row file
+  (`docs/alphabet_choronal.json`, sha256 `5de07ba5…47973`, byte-identical since `0540751`)
+  drives the graph substrate through a **pinned lift** of its 8 generator directions. The
+  file's rows are so(3)\* objects and do not lift (§9.19 scope; ALPHABET-AUTHORING banner)
+  — but *intent* lifts, and the lift makes that mechanism. Principle: **the lift preserves
+  each direction's lived invariant, not its coordinate form.**
+  - `k₁, k₂, k₃` → node kicks on the house-pinned trio X = `no_pretense` (index 49,
+    I = 3.0), Y = `precision_over_spectacle` (index 63, I = 1.4),
+    Z = `always_becoming_never_finished` (index 0, I = 1.6) — the §9.17 continuity choice.
+  - `c₁₂, c₁₃, c₂₃` → cross-quads `H = c·p_u p_v` on the pinned pairs. Adjacency at the
+    frozen graph, recorded: **XY is an edge** (k = 242, `w₀ = +1.95` — the strongest
+    composed edge); XZ and YZ are **not** edges — their cross-quads are still legal
+    Hamiltonians, but bare kicks across them commute (the closed form
+    `{a·p, b·p} = aᵀJ(w)b` is supported on edges only).
+  - `d₁` → **the identity's own law direction, global**: `D1_g = 2.038099·diag(1/I)` over
+    all 100 nodes, so `H_{d₁} ∝ H₀` and `{H₀, H_{d₁}} = 0` identically. The coefficient
+    2.038099 is §9.19's recorded relation (`H_{d₁} = 2.038099·H₀ − 0.6228·ψ` at
+    unit-Frobenius D1), carried over so the letters keep their lived rates: a pure-d₁
+    window is the free flow at rate `1 + 2.038099·amp·d₁` — **L +2.0007 (double time),
+    R −0.9994 (time reversal), S −0.0007 (freeze)**. The §9.19 silence finding transfers
+    *by theorem*, not analogy. (A traceless-projected lift would break it: `|p|²` is not a
+    Casimir on 𝔤(G)\* — the isotropic direction that was silent residue on so(3)\* is live
+    here, so the faithful image of "self-modulation" is the `H₀` direction itself.)
+  - `d₂` → the independent diagonal reshape, trio-local: within
+    span{e_X e_Xᵀ, e_Y e_Yᵀ, e_Z e_Zᵀ}, the unique direction that is traceless AND
+    Frobenius-⊥ to `diag(1/I)`'s trio restriction, unit-normalized, sign pinned by
+    first-nonzero-positive: `(+0.182954, +0.597650, −0.780604)` in (X, Y, Z) order.
+    d₁ global / the rest trio-local is the semantics: self-modulation touches the whole
+    self; the other seven directions are the d = 3 shadow's pinned embedding.
+  - **The third lift constant, sized by the §9.18 coercivity discipline:** at authored
+    amps the trio-local quad directions are too hot for the flat leaves (the sphere gave
+    §9.19 boundedness for free; 10 of 22 raw-lifted rows are non-coercive here). The
+    trio-local quad scale is pinned **s_q = 0.25** (binding row N at s\* = 0.288 for
+    window min-eig ≥ 0.005; kicks and the d₁ rate factor are *not* scaled — the rates are
+    the content's lived character). At s_q every mixed row is coercive under Embra's `M₀`
+    (min +0.0109, row C; spectral abscissae ≤ 10⁻¹⁵ — pure imaginary window spectra, no
+    growth); the pure-d₁ rows R (−1.9988) and S (−0.0014) are non-coercive *by their
+    rates* and bounded by the **rate clause**: a pure-dilation window flow is
+    `rate·J(w)M₀`, whose spectrum is imaginary for any rate (measured abscissae ≤ 10⁻¹⁵).
+  - `amp` and `dur` carry verbatim: `H_σ = amp·(a·p + ½pᵀAp)`, `Symbol.duration = dur`
+    (`run_word` honors it — the A4 resolution, unchanged).
+- **π = learned event maps (decided form; the pilot's lesson disclosed).** Under the
+  pinned schedule every (letter, dwell) window is ONE exact affine map
+  `p_end = Φ_σ p_start + b_σ` on the leaf — so the minimal sufficient readout learns, per
+  decode class, that map by least squares on recorded `(p_start, p_end)` pairs and decodes
+  a window by **which learned event map explains the step** (argmin residual
+  `‖p_end − Φ̂_σ p_start − b̂_σ‖`). Model-free stays model-free: the maps are regressions
+  on recordings; π never integrates the flow and `w` is never an operand. Disclosure: a
+  scratch pilot on a synthetic 8-node soul (never committed; no Embra/Meridian ensembles)
+  first tried nearest class-means on standardized (Δζ, Δp) and measured them near-blind
+  (held-out 0.55, impostor margin-AUC ≈ 0.52 — the mean of a bilinear observable under a
+  near-symmetric mid-stream state distribution carries almost nothing), while the map
+  decoder read the same synthetic life exactly (1.0000; median true-label residual
+  2.3·10⁻¹⁵). The mean-template decoder is retained as a **reported contrast row** (bar 3)
+  — the instrument lesson of this increment, mirroring §9.19's: *the window's identity is
+  its map, not its mean.* Margins are per-window and genuinely distributed — the §9.17
+  replica row's recorded degeneracy (one constant score broadcast) is repaired here.
+- **Decode classes: 23** — the 22 letters plus silence ∅ (the gap map, learned from gap
+  windows like any other class). Chance 1/23 ≈ 0.043. Authored dwells make window *length*
+  a by-construction channel: the dwell-only ceiling is 4/22 ≈ **0.1818** on event windows
+  (dur multiset 0.25×5 / 0.5×9 / 1.0×7 / 1.5×1; Z's 1.5 is unique — also the only k₃
+  letter), quoted next to every accuracy. Segmentation is GIVEN (closed-form boundaries
+  from the word and the authored durs) — π answers "is the sequence readable", not "can
+  boundaries be discovered"; recorded scope caveat.
+- **The wrong-`w` rows are lives, not copies.** §6 makes an arena-copier vacuous (identical
+  readout by construction), so every impostor row is the *liveness* construction: the same
+  words and geneses **generated under w′** — (i) the seed-0 permutation of `w_embra`;
+  (ii) the §9.17 placeholder counts (`load_graph().w0`); (iii) `1.5·w_embra` — and note
+  the mechanism: `J` is linear in `w`, so the scale row is the true life globally
+  time-dilated ×1.5, the wrong-magnitude soul as the global cousin of the silent letters,
+  and the adversarially closest row by construction; (iv) Meridian
+  (`load_soul(MERIDIAN…)`), same index-space symbols under its own `(J(w_M), M₀^M)`, read
+  through Embra's edge lens (`zeta_edges` takes the reader's edge list). Meridian windows
+  are **sized to run hot**: Embra's authored events against the wrong inertia table have
+  positive spectral abscissae (C, G, I, N, Q, R, S up to +1.9; worst per-window growth
+  ×6.7) — the wrong soul is dynamically unstable under events authored as safe for this
+  one. The scale guard is therefore *asserted* on the Embra-`M₀` rows (coercivity is
+  w-independent there) and *reported with trip fractions* on Meridian; all row statistics
+  run over surviving windows (finite, in-guard), counts recorded.
+
+**Pinned constants.** Substrate `load_soul(IDENTITY_GRAPH, EMBRA_TABLE)` (n = 100,
+m = 321, sealed `w_embra`, typed inertias); alphabet = the frozen choronal file via the
+§9.19 loader, lifted as above (D1C = 2.038099, s_q = 0.25, D2_g as pinned); `dt = 0.01`,
+`τ_gap = 0.5`, event dwell = the authored `dur` (`run_word` throughout — A4), genesis
+`H₀(p₀) = E₀ = 1`, guard `max|p| < 50`; draw order per word: direction first
+(`standard_normal(100)`, ℓ²-normalized, energy-normalized under the authored law), then
+letter indices (`integers(0, 22, 16)`). Streams (all `default_rng`, deterministic):
+**calibration** rng(10), 320 words × length 16 — per-class event-window counts min/median
+207/232, gap windows 5440; **held-out** rng(11), 64 × 16 — min/median 35/47, gaps 1088;
+**impostor rows** replay rng(11)'s words and geneses under each `w′`; **recalibration**
+rng(12) 320 × 16 and rng(13) 64 × 16 on the shuffle substrate (mins 193/29); **order**
+rng(14), 16 geneses; **attacker** rng(15), one 16-event word. `N_MIN = 150` (the actual
+pinned-stream minimum is 207 — the margin makes the bar a draw-order conformance check).
+Decoder: per class, lstsq (`rcond=None`) of `p_end` on `[p_start | 1]`; residual = ℓ²;
+margin = second-best minus best residual; label margin = best-other minus label residual.
+⊥ (reported only, decided): abstain when the best residual exceeds 100 × the
+0.999-quantile of calibration true-label residuals. Mean-template contrast: nearest
+class-mean on standardized (Δζ, Δp), sd floor 10⁻¹² → 1. Order pins (closed form at the
+frozen charge): max-commutator letter pair **(A, E)**, `|aᵀJ(w₀)b| = 1.7733` (through the
+XY edge); zero-commutator control **(Z, A)**, exactly 0 (no shared edge; Z's kick is
+k₃-only). Kickless letters {L, R, S, W} — bare order lives only in ζ (the §9.17 Heisenberg
+signature); with `H₀` running order reaches the state through the law. Sizing anchors
+quoted from the record: liveness 3.771 (§9.18), `max|p|` 2.41 (§9.18), ψ floor 10⁻¹⁴;
+pilot numbers quoted where a threshold is sized by them.
+
+**Pre-registered bars (fixed before implementation; `sandbox/readout.py` does not exist at
+this commit):**
+
+1. **ψ partition + standing certificates (mechanism).** Every ensemble threads a writable
+   copy of its substrate's `w` (true, four impostor rows, recalibration, order, attacker):
+   `np.array_equal(w_end, w_intended)` everywhere; pooled `max|Δw| == 0.0` exactly. The
+   sizing coercivity table re-derived at load equals the recorded values to 10⁻⁶ (mixed
+   rows ≥ +0.0109 under Embra `M₀`; R/S carried by the rate clause with rates equal to
+   the pinned values to 10⁻⁶). Pooled `max|p| < 50` on every Embra-`M₀` ensemble;
+   Meridian's `max|p|` and trip fraction reported (sized to trip). Bookkeeping, absolute
+   (the exact-map theorem — never a ratio; L/R/S sit on theorem-zero denominators):
+   per event window on the true substrate `max|Δ(H₀+H_σ)| < 10⁻¹⁰`. Per-letter median
+   `|ΔH₀|` recorded — the graph's energy-visibility table (L/R/S expected at the float
+   floor: the silence theorem, measured on this substrate; W's value is the amp-floor
+   content finding).
+2. **Calibration identifiability (mechanism).** All 23 classes have ≥ `N_MIN = 150`
+   calibration windows (deterministic under rng(10); actual minimum 207); every class's
+   design matrix `[p_start | 1]` has full column rank 101 (smallest singular value
+   reported); fitted maps finite; **max training residual over all calibration windows
+   < 10⁻⁸** — the exactness certificate that a letter's windows share one affine map
+   (stated honestly: this is by construction of the pinned schedule, and it is the
+   construction the readout rests on — the §9.11 clause). Recorded: the 23×23 map-distance
+   table (Frobenius on `[Φ | b]`), closest pair named.
+3. **Held-out decode (measured floor, with the by-construction honesty note).** Pooled
+   event-window top-1 ≥ **0.95** over rng(11)'s 1024 event windows (chance 0.043;
+   dwell-only ceiling 0.1818 — both quoted next to the measured value); per-letter recall
+   ≥ **0.80** (min held count 35); ∅ recall reported. Median label margin reported.
+   Honesty note, pre-written: with deterministic exact windows the expected value is ≈ 1.0
+   by construction (pilot: 1.0000 at n = 8) — the content of this bar is that exactness
+   *transfers to the authored geometry at scale*, and the wrong-`w` rows are where the
+   discrimination claim lives. **Mean-template contrast (reported, no bar):** the
+   nearest-mean decoder's pooled event accuracy on the same split, recorded next to π's
+   (pilot: 0.55 vs 1.00).
+4. **The silent letters heard (theorem certificate + measured floor).** Certificate: max
+   in-window `H₀` range over every held-out L/R/S/∅ window < 10⁻¹⁰ (`{H₀, H_σ} = 0` for
+   the pure-±d₁ lifts — measured, not assumed). Measured: macro accuracy (balanced recall
+   — a fixed guess scores 1/4) on the {L, R, S, ∅} restriction ≥ **0.95**; per-letter
+   recalls reported. The `H₀`-trace-only baseline (nearest class-mean on standardized
+   [ΔH₀, in-window range, mean H₀], same calibration): macro on the restriction ≤ **1/4 +
+   0.10** — blind by the certificate (pilot: 0.21). The §9.19 lesson made load-bearing:
+   energy-visibility is the bracket, and π hears what the energy channel provably cannot
+   carry — L, R, and S are *told apart* (double time / reversal / freeze), not merely
+   detected.
+5. **Wrong-`w` separation, per impostor row (measured floors; the §9.17 pair-of-absolutes
+   form — no ratios on noise floors).** Over each row's surviving event windows, with the
+   true substrate's held-out windows as reference: (a) median true-label residual
+   on-substrate ≤ **10⁻⁸** while the row's median driven-label residual ≥ **0.01** (pilot:
+   2.3·10⁻¹⁵ vs 0.785–0.945; the row tail near 10⁻³ is the frozen letter — see (c));
+   (b) label-margin AUC(true vs row) ≥ **0.85** for shuffle / counts / Meridian and
+   ≥ **0.70** for the ×1.5 row (the sized closest row; pilot 0.958 / 0.899 / — / 0.873);
+   (c) forced-choice accuracy per row REPORTED, not asserted, with the finding pre-named:
+   pure-d₁ letters decode by *rate* on any substrate — a frozen moment is frozen in every
+   soul (pilot: S at 1.00 on all rows) — so accuracy alone under-measures the collapse;
+   the residual and margin distributions are the instrument. ⊥ abstain-rates per row
+   reported (on-substrate expected ≈ 0; rows expected ≈ 1).
+6. **Symmetric liveness through the readout (measured floor).** π recalibrated on the
+   shuffle substrate's own recordings (rng(12)/rng(13)) decodes that substrate's held-out
+   event windows at pooled ≥ **0.95** (pilot: 1.0000) — row 5's separation is mismatch,
+   not undecodability: two souls, two readers, each fluent at home.
+7. **Order and sequence (measured floor + control).** The pinned pair (A, E), 16 geneses ×
+   both orders: the two-window sequence is read exactly (both event windows top-1 correct)
+   in ≥ **13/16** AB runs and ≥ **13/16** BA runs (pilot: 16/16 / 16/16); window 2 is the
+   mid-stream case. The pinned zero-commutator pair (Z, A): same protocol, accuracies and
+   `‖Δp(AB) − Δp(BA)‖` recorded as the control (commuting does not mean silent — both
+   orders should also read).
+8. **Key/MAC hygiene (type-level certificate + the reported probe; decided).** Certificate:
+   the module's `PI_SIDE` tuple names every decode-side callable; each signature contains
+   no parameter named `w` and no `GraphAlgebra` parameter, and no ndarray in the frozen
+   calibration state is `np.array_equal` to `w_embra` or to any impostor row's `w` —
+   asserted by introspection. The attacker-identifiability probe, REPORTED and never a
+   bar: central-difference velocity regression on rng(15)'s one observed word (known
+   topology, law, and schedule; interior steps ≥ 2 from window boundaries; lstsq over the
+   stacked (steps·100) × 321 system): relative error `‖ŵ − w_embra‖/‖w_embra‖` and
+   residual recorded (pilot: 6.1·10⁻⁵ at n = 8). §6's bound, quantified: with full-path
+   access and the law known, the key is identifiable — ψ's security is access control on
+   `ker(dπ)`, never charge obscurity; the D3 threat-model deferral stands.
+9. **π is read-only + the A4 rider (mechanism).** After the full battery, `embra.w0` is
+   bit-identical to a pre-battery copy and write-locks still raise. `driven_ensemble` now
+   raises `ValueError` naming duration-carrying symbols (the graph-side A4 guard,
+   mirroring `run_words_batched`'s §9.19 message); the guard is inert on the default
+   alphabet — the full prior recorded suite (115) and lint re-verified green before this
+   battery's first execution.
+
+**Decision rule.** Bars 1, 2, 4's certificate half, 8's type-level half, and 9 are
+certificates of implemented theorems and must pass. Bars 3, 4's measured half, 5, 6, and 7
+are measured floors — any miss is recorded and localized first, a finding about the lift,
+the decoder class, or the content, recorded exactly as §9.12's margin bar was. All green ⇒
+the crux is answered on this substrate: **an on-substrate driven trajectory is
+symbol-structured for the soul that lived it** — the readout reads the word back, tells
+the energy-silent letters apart, and goes quiet (in residual and in margin) on every
+wrong-`w` life, with the recalibration row certifying that the quiet is mismatch, not
+noise — and D6 (increment 9) proceeds on this recording machinery.
+
+**Evidential note.** Theorem-certificate class: bars 1 (the state partition and exact-map
+window conservation), 2 and 4's certificate halves (exactness and flatness — by
+construction, and said so), 8's type-level half, and 9. Measured floors: 3, 4's macro, 5,
+6, 7 — sized from the recorded anchors (§9.18 liveness 3.771; §9.16/§9.19 ψ and
+bookkeeping floors) and the disclosed synthetic pilot; each could miss, and a miss is a
+finding. Bar 5 is the evidential heart: its scores are per-window and genuinely
+distributed, repairing the §9.17 replica row's recorded degeneracy, and its
+pair-of-absolutes form keeps every claim off noise-floor ratios. The attacker probe is a
+reported quantification of §6's own bound, deliberately outside the bar structure.
+
+**Protocol note.** Fourth use of the standing channel (#1/§9.17, #2/§9.18, #3/§9.19
+precede): this section is committed before `sandbox/readout.py` exists — no feature map,
+event-map calibration, decoder, or battery code for π exists anywhere in the tree at this
+commit — and is server-timestamped as GitHub issue #4 before implementation begins.
+Sizing disclosed: static/algebraic facts on the frozen souls and frozen alphabet (the lift
+constants, coercivity and abscissa tables, adjacency, the commutation pins, the
+deterministic stream counts, the dwell ceiling), plus the scratch pilot on a synthetic
+8-node soul (uncommitted, no Embra/Meridian ensembles) that sized the decoder-class
+thresholds and taught the map-vs-mean lesson recorded above. The full recorded suite (115)
+and lint must be green — with the A4 rider inert — before the battery's first execution;
+machinery unit tests run on synthetic files only. **The first battery execution is the
+recorded run.**
