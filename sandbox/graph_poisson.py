@@ -494,12 +494,19 @@ def driven_ensemble(alg: GraphAlgebra | None = None, *, n_seeds: int = 8,
     the accumulators the bars need (per-step H₀ series, ζ with checkpoint snapshots, event-
     window boundary states, ``max|p|``, endpoints) instead of materializing 200 trajectories
     in ℝ¹⁰⁰; the free-evolution twin (same geneses, no events, same total duration) is bar
-    1's baseline. The threaded ``w`` is returned for the bit-level bar-1 equality."""
+    1's baseline. The threaded ``w`` is returned for the bit-level bar-1 equality.
+    Duration-carrying symbols are REFUSED (the graph-side A4 guard, §9.20): this harness
+    runs the pinned ``tau_event`` schedule only — silent ignoring is impossible."""
     if alg is None:
         alg = load_graph()
     if alphabet is None:
         alphabet = make_default_alphabet(alg)
     symbols = list(alphabet.values())
+    durationed = [s.name for s in symbols if s.duration is not None]
+    if durationed:
+        raise ValueError(
+            "driven_ensemble runs the pinned schedule only; these symbols carry authored "
+            f"durations: {', '.join(durationed)} — run them through run_word (A4, §9.20)")
     dirs, words = [], []
     for seed in range(n_seeds):
         rng = np.random.default_rng(seed)
