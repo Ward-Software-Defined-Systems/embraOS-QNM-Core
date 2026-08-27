@@ -16,9 +16,9 @@ Symbols are declarative data (``Symbol``, built by ``kick``/``twist``): a legal 
 a Hamiltonian — exactly the class the Casimir theorem covers. The dissipative control ``†``
 (``dissipate``) is deliberately NOT expressible as a ``Symbol``: every Lie–Poisson flow on
 so(3)* preserves ``|L|²``, so ``†`` is provably outside the whole Hamiltonian class of this
-bracket — the §8 boundary, made type-level. A future authored alphabet (~22 symbols) is pure
-data through the same constructors; a JSON symbol loader is the natural seam when that content
-lands (not built — no framework ahead of need).
+bracket — the §8 boundary, made type-level. The authored alphabet landed 2026-08-27 (§9.19):
+``blend`` is the general constructor (kick/quad/twist are its special cases), and the JSON
+loader + validation battery live in ``sandbox/alphabet.py`` — content stayed data, as planned.
 
 ζ on the sphere is the swept SOLID ANGLE of ``u = L/|L|`` (the sphere's natural holonomy /
 geometric phase), accumulated as signed spherical-triangle excesses against the genesis
@@ -148,6 +148,32 @@ def quad(A: Array, name: str = "quad") -> Symbol:
     )
 
 
+def _read_only(a: Array) -> Array:
+    a.setflags(write=False)
+    return a
+
+
+def blend(a: Array, A: Array, name: str = "blend", *, amp: float = 1.0,
+          duration: float | None = None) -> Symbol:
+    """H = amp·(a·L + ½·LᵀAL) — the general authored event (ALPHABET-AUTHORING §3), arrived
+    with the §9.19 content: ``kick(a) = blend(a, 0)``, ``quad(A) = blend(0, A)``,
+    ``twist(a) = blend(0, a·aᵀ)``. Amplitude multiplies H **linearly** for every kind (the
+    v2/A3 convention), so the captured ``a``/``A`` stay unit-scale authored content; both are
+    defensive copies, write-locked — an authored row cannot be mutated after load. Only
+    sym(A) enters H, so the constructor symmetrizes."""
+    a = _read_only(np.array(a, dtype=float))
+    A = np.asarray(A, float)
+    A = _read_only(0.5 * (A + A.T))
+    return Symbol(
+        name,
+        grad_h=lambda L: amp * (np.broadcast_to(a, np.shape(L)) + np.asarray(L, float) @ A),
+        h=lambda L: amp * (np.sum(np.asarray(L, float) * a, axis=-1)
+                           + 0.5 * np.sum(np.asarray(L, float) * (np.asarray(L, float) @ A),
+                                          axis=-1)),
+        duration=duration,
+    )
+
+
 def make_default_alphabet(eps_kick: float = EPS_KICK, eps_twist: float = EPS_TWIST) -> dict[str, Symbol]:
     """|Σ| = 3: two non-commuting kicks ({a·L, b·L} = −(a×b)·L — word order matters) and one
     twist (non-isometric). An authored alphabet is a bigger dict of the same constructors."""
@@ -206,7 +232,14 @@ def run_words_batched(word_indices: Array, symbols: Sequence[Symbol], L0: Array,
     """Vectorized ``run_word`` for many words sharing the fixed gap–event–gap schedule:
     ``word_indices`` (n_words, word_len) selects each trajectory's symbol per event slot.
     Identical math to ``run_word`` row-by-row (verified by test); alphabet-parametric (loops
-    over the symbols present, never over trajectories)."""
+    over the symbols present, never over trajectories). Symbols carrying an authored
+    ``duration`` are REFUSED (A4, resolved — §9.19): the shared schedule cannot honor them,
+    and silently ignoring them is not an option — run those through ``run_word``."""
+    durationed = [s.name for s in symbols if s.duration is not None]
+    if durationed:
+        raise ValueError(
+            "run_words_batched runs the pinned schedule only; these symbols carry authored "
+            f"durations: {', '.join(durationed)} — run them through run_word (A4, §9.19)")
     L = np.asarray(L0, float)
     out = [L]
     n_gap = int(round(tau_gap / dt))
