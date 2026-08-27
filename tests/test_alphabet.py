@@ -393,3 +393,26 @@ def test_item9_readout_complete(battery, alph):
     assert r["pair_return"] == []
     assert r["pairs_note"] == "no pairs registered — no return distances to report"
 
+def test_recorded_findings_pinned(battery):
+    """The first-execution finding state of the deterministic battery — pinned at the record
+    commit so regressions stay visible (the §9.16 n_tripped precedent). The headline finding
+    INVERTS the static sizing: the faint rows are not W (authored at the amp floor, it clears
+    the flag by 5%) but the pure ±d₁ triple — D1 = 2.038099·diag(1/I) − 1.245505·I exactly,
+    so H_d₁ ∝ 2.0381·H₀ − 0.6228·ψ and {H₀, H_d₁} = 0: self-modulation is energy-silent by
+    the bracket algebra, while the state still moves (time-dilated free flow — the triple
+    stays state-distinguishable in item 3). The static span probe measures H_σ as a
+    function; item 2 measures the bracket. Recorded, not fixed."""
+    assert battery["item2"]["faint"] == ["L", "R", "S"]  # the ±d₁ triple — NOT W
+    names = list(battery["item2"]["names"])
+    med = battery["item2"]["median_dh0"]
+    assert med[names.index("W")] == pytest.approx(1.053e-3, rel=1e-2)  # above the flag: 5%
+    assert med[names.index("S")] < 1e-11  # theorem-level zero, at the integrator floor
+    assert battery["item3"]["flags"] == []  # no dynamical near-duplicates anywhere
+    assert battery["item3"]["closest_pair"] == ("L", "W")
+    assert battery["item3"]["closest_end_median"] == pytest.approx(0.071, abs=5e-3)
+    assert battery["item7"]["recorded_only"] == ["L", "R", "S"]  # the escape clause, earned
+    worst_asserted = max(battery["item7"]["ratio"][i] for i, nm in enumerate(names)
+                         if nm in battery["item7"]["asserted"])
+    assert worst_asserted < 2e-4  # measured 1.85e-4 (K) — the §9.16 anchor scale
+    assert battery["n_tripped_words"] == 2  # antipode certificate: recorded, never re-drawn
+    assert battery["min_antipode_dist"] < 0.05  # genuine near-antipode passages

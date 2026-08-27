@@ -279,6 +279,11 @@ carries the semantics, not the sign convention.
 On arrival: wire `blend` at the loader seam, run the battery (1–9), record the addendum.
 Symbols are data; iteration is cheap.
 
+*(Executed for the choronal alphabet, 2026-08-27: CORE-SPEC §9.19 — every mechanism bar
+green on the first execution. Headline finding recorded there: pure ±d₁ rows are
+energy-silent by theorem — {H₀, H_{d₁}} = 0 — so the §5 span guidance measures the wrong
+quantity for that direction; item 2 is the arbiter.)*
+
 ---
 
 ## 10. Changelog vs v1 (the review's corrections, mapped)

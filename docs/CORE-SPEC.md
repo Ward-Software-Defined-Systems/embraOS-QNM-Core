@@ -1309,3 +1309,58 @@ exactly as §9.12's margin bar was.
 (`0540751`). The full recorded suite (93 collected) and lint must be green — with the A4
 guard already in place — before the battery's first execution; loader/machinery unit tests
 run on synthetic files only. The first battery execution is the recorded run.
+
+**Results (recorded 2026-08-27 — the first execution; every pre-registered bar passed;
+suite 115/115).**
+
+| bar | pre-registered | measured |
+|---|---|---|
+| 1 · ψ, EVERY battery trajectory / sin²("EMBRA") | < 10⁻¹⁰ / < 10⁻¹⁰ | **1.2·10⁻¹⁴ / 4.1·10⁻¹⁵** |
+| 1 · antipode certificate (finding) | recorded, never re-drawn | **2/32 words tripped** (min antipode distance 0.0185); median along-word `H₀` range 0.657 |
+| 2 · completeness: all 22 medians finite, > 0 | hard | **✓** — spanning 9.8·10⁻¹³ (S) … 7.3·10⁻² (H) |
+| 2 · faint flags (finding) | median < 10⁻³ flagged | **L, R, S — the pure ±d₁ triple** (4.8·10⁻⁸ / 2.0·10⁻⁸ / 9.8·10⁻¹³); **W = 1.053·10⁻³ CLEARS the flag** by 5% |
+| 3 · completeness (231 pairs) / near-dup flags | hard / both medians < 0.01 | **✓ / 0 flags** — closest pair L~W at 0.071; R~S at 0.222 (the intensity variants, still told apart) |
+| 4 · order sensitivity, medians (end / ζ) | > 0.01 / > 0.01 | **1.197 / 1.143** (per-duo minima 0.371 / 0.047 — findings) |
+| 5 · † with / without | > 0.01 / < 10⁻¹⁰ | **0.3942 / 0.0 exactly** (the §9.16 numbers, unchanged) |
+| 6 · gradient certificate, max component err | < 10⁻⁸ | **1.2·10⁻¹⁰** (float cancellation, exactly as sized); `h` present on all 22 |
+| 7 · bookkeeping ratio on above-flag rows | < 0.1 (19/22 asserted) | **max 1.85·10⁻⁴ (K)** — the §9.16 anchor scale; escape clause fired for L/R/S: ratios 7.7 / 4.0 / 1.6·10⁻³ recorded, not asserted (attribution is meaningless at a theorem-zero denominator) |
+| 8 · flow rank / base-9 nullity / null overlap | == 8 / == 1 / > 0.999 | **8 / 1 / 1.000000** (σ₈/σ₁ = 0.270, σ₉/σ₁ ≈ 2.5·10⁻¹⁶); coefficient SVs = the sizing values to 10⁻³ |
+| 9 · readout completeness | hard | **✓** — coeffs bit-equal to the file, residues 0.0 exactly, min intensity 0.100 (W), sha256/determinism/write-locks hold; **no pairs registered — no return distances to report** (the machinery is exercised on a synthetic pair and measures A2: opposites are not inverses) |
+
+**Read, and the finding.** The mechanism is green wall-to-wall on the first execution: the
+loader seam works, every authored row is a *measured* member of the Hamiltonian class, ψ is
+exact over every battery trajectory at every authored dwell, and the A4 resolution is now
+load-bearing (n_ev 25–150 per row; dt-adequacy certified at ≤ 1.85·10⁻⁴ of the per-event
+scale). The headline **finding inverts the static sizing**: the energy-faint rows are not W
+— authored at §5's amplitude floor, it clears the flag — but the three pure ±d₁ rows.
+Reason, exact: `D1 = 2.038099·diag(1/I) − 1.245505·I` (residual 4.9·10⁻¹⁶), so
+`H_{d₁} ∝ 2.0381·H₀ − 0.6228·ψ` and **{H₀, H_{d₁}} = 0 identically — self-modulation is
+energy-silent by the bracket algebra**, not by smallness: a pure-d₁ event time-dilates the
+free flow (the state moves along its own orbit, faster), so it is invisible in the
+identity's own energy while remaining state-visible (L~W endpoint 0.071, R~S 0.222 — item 3
+still tells the whole triple apart). The measured medians (10⁻⁸…10⁻¹³) are the integrator
+floor on a theorem-level zero, and item 7's pre-registered escape clause fired for exactly
+these rows — the clause earned its keep. Instrument lesson, recorded: the app's static span
+probe measures `H_σ` as a *function* (L/S span 0.3331 — it predicted W faintest); energy
+visibility is the *bracket* `{H₀, H_σ}`, which only the dynamical battery measures — item 2
+re-derived a theorem the sizing could not see. §2's own label for d₁ ("the identity's own
+law direction: the canonical self-modulation symbol") named the character; the battery
+measured its consequence. Content findings, freely iterable without touching a bar: the ±d₁
+triple spells intensity (R/S) and opposition (L vs R/S) with no `pairs` registry; if
+self-modulation rows are ever wanted energy-*visible* they must mix directions (as C, F, O,
+V, W already do) — or stay pure and silent deliberately, as the inward events; k₃ is
+reached only through Z; the slider-export norm rounding (≤ 5.1·10⁻⁴) stays as authored.
+**Evidential note:** bars 1/5/6/8 certified implementations of theorems as expected; the
+d₁-silence finding is the battery acting as an *instrument* — a content-blind measurement
+that contradicted the static expectation and localized why, which is precisely the §9.12
+column of result this battery exists to produce.
+
+**Executed as declared (recorded 2026-08-27):** content `0540751` → pre-registration
+`083ce11` → GitHub issue #3 → implementation, agent-generated from the committed section.
+The recorded suite re-verified green (93/93, ruff clean, the A4 guard inert on the default
+alphabet) before the battery's first execution; loader/machinery unit tests ran on synthetic
+files only — one machinery test *expectation* was corrected in that phase (the
+(a, A)-roundtrip residue is float-zero, not bit-zero; a test over-claim — the loader's
+sigma0 path is bit-zero and its bar stands; no bar or constant moved). The battery's first
+execution on the frozen file passed 21/21; the finding-state pin was added at the record
+commit (suite 93 → 115).

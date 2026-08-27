@@ -127,18 +127,27 @@ The placeholder is retired. Embra's identity charge is now **authored content**:
 
 *Left: two authored souls as sorted, signed charge vectors — the opposition classes hang below zero. Right: the replica floors on the authored charge; the survivor's deviation is 0.0 exactly — there is no bar to draw.*
 
+### The authored alphabet — 22 symbols meet the battery (CORE-SPEC §9.19)
+
+The first *authored input content* arrives: the **choronal alphabet** — 22 symbols over the Σ₀ perturbation base of the `so(3)*` toy (each a blend of reorient / cross-couple / self-modulate directions with its own intensity and dwell), authored in the visualizer app and frozen byte-exact before its bars. Same protocol, third use (content `0540751` → bars `083ce11` → [issue #3](https://github.com/Ward-Software-Defined-Systems/embraOS-QNM-Core/issues/3) → implementation), and **every mechanism bar green on the first execution**: ψ stays exact (`1.2·10⁻¹⁴`) over every battery trajectory *at authored per-symbol dwells* — the deferred A4 duration scope is resolved (`run_word` honors durations; the batched harness now **refuses** them instead of silently ignoring them) — every row is a *measured* Hamiltonian (gradient certificate `1.2·10⁻¹⁰`), the set spans the full 8-dimensional perturbation space with the Casimir as its only silent direction, and per-dwell bookkeeping attributes energy motion to physics at `≤ 1.85·10⁻⁴` of the per-event scale. The headline **finding inverts the static sizing**: the energy-faint rows are not the deliberately quiet `W` (authored at the amplitude floor, it still clears the flag) but the three **pure ±d₁ rows** — `d₁` is the traceless part of `diag(1/I)`, so `H_{d₁} ∝ 2.038·H₀ − 0.623·ψ` and `{H₀, H_{d₁}} = 0` *identically*: **self-modulation is energy-silent by the bracket algebra**, a theorem the battery re-derived by measurement (the static span probe cannot see it — it predicted `W` faintest), while the same rows stay state-distinguishable, because a pure-d₁ event time-dilates the free flow. Content findings, freely iterable: no do/undo pairs registered yet; `k₃` reached through one symbol only.
+
+![the authored alphabet meets the battery](sandbox/figures/alphabet_battery.png)
+
+*Left: per-symbol energy visibility at authored dwells — the pure ±d₁ triple sits decades below the flag by theorem, not smallness, while the bookkeeping maxima ride far beneath the physics. Middle: all 231 pairs distinguishable on a shared clock, the ±d₁ triple outlined. Right: the coefficient spectrum — rank 8, no ninth direction.*
+
 **Next:** the crux — the smallest trajectory→symbol readout `π`, reading the arena (never `w`): does an on-substrate driven trajectory produce *structured* symbol sequences where a wrong-`w` trajectory does not? The graph-substrate alphabet (`n + m` canonical symbols; [docs/ALPHABET-AUTHORING.md](docs/ALPHABET-AUTHORING.md) §8) is its input vocabulary; the driven-law reader (three-way conjunction vs a false-history replica) follows right behind.
 
 ### Reproduce
 
 ```bash
 uv sync --extra dev                     # add --extra learn for the jax MLP (phase two)
-uv run pytest                           # 93 tests: conservation · replica · graph invariants · dynamical · conjunction · holonomy · the Casimir toy · the 𝔤(G)* port · content & genesis (+ learned-H, skipped without jax)
+uv run pytest                           # 115 tests: conservation · replica · graph invariants · dynamical · conjunction · holonomy · the Casimir toy · the 𝔤(G)* port · content & genesis · the authored alphabet (+ learned-H, skipped without jax)
 uv run python -m sandbox.demo           # phase one: the replica figure + headline numbers
 uv run python -m sandbox.demo_phase2    # phase two, end to end: static (fails) · dynamical · learned H_θ · conjunction · memory ζ; regenerates both figures
 uv run python -m sandbox.demo_casimir   # the input problem: ψ as a Casimir survives every word of Σ (§9.16); regenerates its figure
 uv run python -m sandbox.demo_graph_poisson  # the lift: the identity graph becomes the bracket (§9.17); regenerates its figure
 uv run python -m sandbox.demo_genesis   # content & genesis: the sealed authored charge (§9.18); regenerates its figure
+uv run python -m sandbox.demo_alphabet  # the authored alphabet vs the battery (§9.19); regenerates its figure
 ```
 
 ### Module map (`sandbox/`)
@@ -151,7 +160,8 @@ uv run python -m sandbox.demo_genesis   # content & genesis: the sealed authored
 | `hnn.py` | learned neural potential `V_θ` (jax) + held-out generalization tests + `MLPManifold` (the learned `H_θ` in the dynamical test) |
 | `lie_poisson.py` | the `so(3)*` Casimir toy: Casimir-exact integrator · the input alphabet `Σ` (symbols = Hamiltonians, pure data) · words · solid-angle `ζ` · the §9.16 harnesses |
 | `graph_poisson.py` | 𝔤(G)*: the identity graph AS the bracket — graph-parametric loader (rank/index computed, never assumed) · write-locked `w` (the partition is mechanical) · exact affine stepper · per-edge `ζ ∈ ℝ^E` · `†` = graph surgery · the §9.17 harnesses · the §9.18 sealing (`load_soul`: authored weight tables + typed inertias), graded identity distance, the training guarantee |
-| `demo.py` · `demo_phase2.py` · `demo_casimir.py` · `demo_graph_poisson.py` · `demo_genesis.py` | the five runnable results |
+| `alphabet.py` | the authored-alphabet loader seam (`embraos.alphabet/1` → `blend` symbols; the app-mirror Σ₀ mapping) · the §9.19 battery, items 1–9 |
+| `demo.py` · `demo_phase2.py` · `demo_casimir.py` · `demo_graph_poisson.py` · `demo_genesis.py` · `demo_alphabet.py` | the six runnable results |
 
 Lineage: the falsification program that earned this pivot is the (now-relic) [embraOS-QNM](https://github.com/Ward-Software-Defined-Systems/embraOS-QNM); the formal spine is the [Epoch Project](https://github.com/Ward-Software-Defined-Systems/Epoch-Project). The 1999 geometric seed is its own project: [Embra-5D-Framework](https://github.com/Ward-Software-Defined-Systems/Embra-5D-Framework).
 
