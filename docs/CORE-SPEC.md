@@ -1163,3 +1163,149 @@ between souls is now graded (33.62, a vector, not a verdict), the `contradicts` 
 the bracket signed (anti-patterns repel — the §9.12 choice reversed on a geometry that
 supports it), and every §9.16/§9.17 phenomenon re-certified on the authored geometry
 unchanged. What remains before π: nothing on the input side; the readout itself is next.
+
+### 9.19 Increment 7 — the authored alphabet: 22 symbols enter the battery (pre-registered 2026-08-27; results pending)
+
+**The question.** ALPHABET-AUTHORING §9 closes with the arrival protocol: *"wire `blend` at the
+loader seam, run the battery (1–9), record the addendum."* The authored content has arrived: the
+**choronal alphabet** (William's name for the set; `docs/alphabet_choronal.json`) — 22 symbols
+over Σ₀, authored through the app's slider console on the so(3)* proving ground. This increment
+wires the one constructor that document's §3 promised, loads the content frozen as-is, and runs
+the §6 battery against the §9.16 toy. Standing rule, restated before any number is measured:
+**misses are findings about content, freely iterable; the bars on the mechanism never move.**
+Scope, honestly: this is so(3)* content — the method's proving ground per the ALPHABET-AUTHORING
+substrate banner; rows do not lift to the graph substrate, only intent does, and no `reading`
+fields were authored (the intent currently lives in the letters alone — recorded, not fixed).
+
+**The content, frozen before these bars (commit `0540751`).** `docs/alphabet_choronal.json`
+byte-exact as authored; sha256
+`5de07ba54b687b1dcf5ab47ddbdca394106b926922398003b9f4402547047973` (pinned; the loader records
+it). Schema `embraos.alphabet/1`, substrate `so(3)*`, canonical basis order, 22 rows
+`A B C D E F G H I K L M N O P Q R S T V W Z`, every row exactly `{name, sigma0 (sparse
+object), amp, dur}`. Amps {1 ×17, 0.981 ×1, 0.6 ×1, 0.491 ×2, 0.1 ×1}; durs {0.25 ×5, 0.5 ×9,
+1 ×7, 1.5 ×1}. No `pairs` array, no `reading` fields, no `_comment` dividers — recorded as
+authored, not fixed.
+
+**The A4 decision (recorded here, before code).** `Symbol.duration` is first-class for per-word
+runs: the battery runs entirely on `run_word`, which honors it (`n_ev = round(dur/dt)`; every
+authored dwell is an exact step multiple — 25/50/100/150). `run_words_batched` keeps its shared
+pinned schedule and now **raises** (`ValueError`, naming the offending symbols) when any symbol
+carries a duration — v2's "silently ignores it" failure mode becomes impossible by construction.
+The §9.16 recorded ensemble is untouched (its symbols carry no durations; the guard is inert
+there, re-verified green before first execution). Batched per-symbol-duration support remains
+unbuilt: no framework ahead of demonstrated need.
+
+**Structural facts at the frozen content (computed before registration — sizing, not results).**
+All 22 `sigma0` vectors unit-norm to slider-export rounding (max |‖c‖ − 1| = 5.11·10⁻⁴ —
+recorded, never "fixed"). Intensities |amp|·‖c‖ ∈ [0.1000 (W), 1.0005 (P)]. Coefficient matrix
+(22×8, raw): rank 8, singular values [2.402, 2.213, 1.999, 1.632, 1.405, 1.108, 0.931, 0.778];
+amp-scaled: [2.161, 2.067, 1.776, 1.521, 1.349, 1.085, 0.910, 0.758]. Pairwise: closest
+amp-scaled pair R/S at relative distance 0.4995 — nothing near the app's DUPLICATE_REL 0.02;
+exactly three collinear pairs, all pure ±d₁ (R~S cos +1: intensity variants 0.981/0.491; L~R
+and L~S cos −1: sign opposites, none registered as pairs). Direction usage: k₁/k₂ in 17 rows
+each, k₃ in exactly one (Z), c₁₂ in 4, c₁₃/c₂₃ in 8 (always together), d₁ in 13, d₂ in 8.
+Static sphere probe (the app's own 1024-point Fibonacci readout): H_σ spans 0.0695 (W) to
+1.9975 (A) against H₀'s span 1/3 — no row under the app's FAINT_SPAN 0.02; worst per-step
+rotation `maxGrad·dt` = 0.0139 rad (H). Flow-field stack at the 40 seeded sphere points
+(seed 3): authored rank 8 exactly (σ₈/σ₁ = 0.270, σ₉/σ₁ ≈ 2.5·10⁻¹⁶); the §2 base-9 stack
+(3 kicks + the 6 spanning quads) has nullity 1 with null vector the Casimir combination
+(q₁₁+q₂₂+q₃₃)/√3 at overlap 1.000000.
+
+**Pinned constants.** Physics as §9.16: `I = (1, 2, 3)`, ψ = R² = 1, `dt = 0.01`,
+`τ_gap = 0.5` (`n_gap = 50`); **event dwell = the authored `dur`** (τ_event appears nowhere in
+the battery); runner = `run_word` throughout (the A4 decision); events rectangular except the
+item-1 sin² sub-run. Loader: canonical Σ₀ order `(k1 k2 k3 c12 c13 c23 d1 d2)`;
+`D1 = diag(7, −2, −5)/√78`, `D2 = diag(1, −4, 3)/√26`; mapping = the app's
+(`app/src/core/lie.ts` `symMatrix`/`buildSymbol`): off-diagonal `A_ij = c_ij` (so `H = L_iL_j`
+per unit c), diagonal `d₁·D1 + d₂·D2`, `H_σ = amp·(a·L + ½ LᵀAL)`; both §3 encodings accepted
+(`sigma0` as object or 8-array, or `(a, A)` with the isotropic part tr(A)/3 split off and
+recorded as the silent residue); exactly-silent rows (amp = 0 or all-zero coefficients) are
+loader errors, faintness is not; underscore-prefixed keys ignored; pure `_comment` divider
+objects skipped under the standing positive-filter guard. Battery populations (seeded,
+deterministic): **item 1** — rng(0): 32 random words × length 12 (uniform over the 22), fresh
+genesis per word (normalized normal); sin² sub-run: word `"EMBRA"` (five authored letters),
+genesis rng(5). **Items 2/3/7** — one shared ensemble, rng(4): 32 shared geneses; per symbol
+the one-event word `[σ]` at its authored dwell; event window `[n_gap, n_gap + n_ev(σ)]`;
+trajectories free-padded to the common horizon `T = τ_gap + 1.5 + τ_gap = 2.5` (250 steps) so
+endpoints and ζ compare on a shared clock; ζ gauge = each shared genesis. **Item 4** — rng(1):
+32 duos, word length 12, one genesis per duo; the shuffle is a seeded permutation resampled
+until it differs somewhere (a shuffle preserves the duration multiset, so the two schedules
+match exactly). **Item 5** — `dissipation_control()` at its §9.16 defaults. **Item 6** —
+rng(2): 64 sphere points, central differences, step 10⁻⁶. **Item 8** — rng(3): 40 sphere
+points, rank cutoff 10⁻¹⁰·σ₁. Bars are sized against the §9.16 recorded anchors: median event
+|ΔH₀| = 9.4·10⁻³, bookkeeping ratio 5.7·10⁻⁵, two-event order separation ‖ΔL‖ = 0.130 /
+|Δζ| = 0.087, ψ floor 1.6·10⁻¹⁴, † = 0.394.
+
+**Pre-registered bars (fixed before the loader/battery code exists):**
+
+1. **ψ sweep (mechanism).** Pooled over every battery trajectory (items 1, 2/3/7, 4): max over
+   ALL steps of `||L|² − 1|` < 10⁻¹⁰; the sin²("EMBRA") sub-run < 10⁻¹⁰ separately. The
+   solid-angle antipode certificate is pooled and reported; a trip is a recorded finding,
+   never a re-draw (the §9.16 clause, standing).
+2. **Energy visibility (hard completeness; content flags).** All 22 per-symbol medians (over
+   the 32 geneses, of |ΔH₀| across the symbol's own event window) finite and > 0. A row with
+   median < 10⁻³ (0.3% of the H₀ span; one decade under the §9.16 anchor 9.4·10⁻³) is flagged
+   faint — recorded, not asserted. Sizing expectation: W (intensity 0.100, static span 0.0695
+   — §5's visibility boundary, authored onto it) lands at or near the flag; whichever side,
+   recorded.
+3. **Pairwise distinguishability (hard completeness; content flags).** All 231 pairs measured
+   (finite, symmetric): median endpoint distance and median |Δζ| at the common horizon.
+   Flagged near-duplicate iff both < 0.01. Sizing: zero flags expected (closest pair R/S at
+   0.4995 relative); the L/R/S collinear pure-d₁ triple is recorded as the structure it is —
+   intensity variants and unregistered opposites.
+4. **Order sensitivity (mechanism floor at the median).** Median over the 32 duos of endpoint
+   separation > 0.01 AND median |Δζ| > 0.01 — an order under the §9.16 two-event record
+   (0.130 / 0.087), at 12 events of order-unity intensity on a certifiably rank-8 set (17 of
+   22 rows carry non-commuting kick content). Per-duo minima are findings.
+5. **† control (mechanism; unchanged).** `dissipation_control()` verbatim: ψ change > 0.01
+   with one † (the implemented map's closed form gave 0.394 in §9.16), < 10⁻¹⁰ without (0.0
+   exactly there). Alphabet-independent by §6's own clause — re-run, not re-derived.
+6. **Gradient-consistency certificate (mechanism).** Central finite differences of every
+   symbol's `h` (step 10⁻⁶) against its `grad_h` at the 64 seeded sphere points: max component
+   error < 10⁻⁸. Sized, not hoped: every authored H is degree ≤ 2, for which central
+   differencing is analytically exact — the residual is float cancellation
+   ≈ 10⁻¹⁶·|h|/(2·10⁻⁶) ≈ 10⁻¹⁰, two decades inside the bar. Required-`h` enforcement (A5):
+   all 22 rows carry `h` (structural under `blend`; asserted anyway).
+7. **Bookkeeping ceiling (mechanism, per symbol).** For each symbol: max over the 32 geneses
+   of |Δ(H₀+H_σ)| across its own event window < 0.1 × **that symbol's own** item-2 median
+   |ΔH₀|. The population is pinned per-symbol deliberately: a hot row cannot hide under a
+   pooled median, and a faint row is judged against its own physics. Doubles as the
+   dt-adequacy check per authored dwell (n_ev 25–150). **Escape clause, pre-registered:** a
+   row under bar 2's faint flag has its ratio recorded, not asserted — attribution of an
+   energy change that is itself at the visibility floor cannot be certified. Sizing: all 22
+   expected asserted (§9.16's recorded ratio 5.7·10⁻⁵; worst authored per-step rotation
+   0.0139 rad).
+8. **Rank & kernel certificate (mechanism + sized content).** At the 40 seeded sphere points:
+   the authored 22-row flow-field stack has rank exactly 8 (cutoff 10⁻¹⁰·σ₁; sizing σ₈/σ₁ =
+   0.270, σ₉/σ₁ ≈ 2.5·10⁻¹⁶); the §2 base-9 stack (3 kicks + the 6 spanning quads) has
+   nullity exactly 1 with null vector the Casimir combination (q₁₁+q₂₂+q₃₃)/√3, overlap
+   > 0.999; the 22×8 coefficient singular values re-derived at load equal the sizing values
+   above to 10⁻³.
+9. **Base-coordinate readout (mechanism completeness; content findings).** All 22 rows
+   printed: 8-vector bit-equal to the parsed file, silent residue 0.0 exactly for every row
+   (all are sigma0-encoded), intensity |amp|·‖c‖ (min 0.100 = W, max 1.0005 = P); loader
+   determinism (two loads bit-identical), write-locks (writes raise), and the sha256 pin all
+   hold. The pair half runs honestly empty: **no pairs registered — no return distances to
+   report**; the machinery is exercised on a synthetic file, with return distance defined
+   against the free twin — `‖L_word(T) − L_free(T)‖` at matched total duration (`H₀` keeps
+   running, so "return" means back to where silence would have put you — A2). Findings
+   recorded: the unit-norm slider rounding (≤ 5.2·10⁻⁴), k₃ reached only through Z, d₁ in 13
+   of 22 rows.
+
+**Decision rule.** Bars 1, 4 (median), 5, 6, 7 (above-flag rows), 8, and the completeness
+halves of 2/3/9 pass ⇒ the loader seam and the battery are recorded as working mechanism, and
+the alphabet's measured character — every flagged faintness, collinearity, and absence
+included — is recorded as findings about content, freely iterable without touching this
+section. Any mechanism miss is recorded and localized first. **Evidential note:** bars 1, 5,
+6, and 8's kernel half certify implementations of theorems (ψ-exactness of the integrator, the
+† boundary, exactness of central differencing at degree ≤ 2, quad(I) as the sole silent
+direction); bars 4 and 7 are measured floors sized from the frozen content and the §9.16
+anchors — they could miss, and a miss would be a finding about the authored set, recorded
+exactly as §9.12's margin bar was.
+
+**Protocol note.** Same channel as §9.17/§9.18: this section is committed before any of
+`blend`, the loader, or the battery code exists, and server-timestamped as a GitHub issue
+(#3) before implementation begins; the content itself was frozen one commit earlier
+(`0540751`). The full recorded suite (93 collected) and lint must be green — with the A4
+guard already in place — before the battery's first execution; loader/machinery unit tests
+run on synthetic files only. The first battery execution is the recorded run.

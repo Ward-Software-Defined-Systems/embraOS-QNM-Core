@@ -7,6 +7,9 @@ perturbation space, derive everything else by combination. No recorded number ch
 this edition (verified: every recorded twist ran at amplitude 1.0, where the old and new
 amplitude conventions coincide).
 
+**v2.1 (2026-08-27):** the A4 duration scope is resolved (see §4) and the arrival addendum is
+pre-registered as CORE-SPEC §9.19 — no other change under this edition.
+
 **Substrate scope (read first).** This is the **so(3)\* edition**. The *contract*, the
 *battery*, and the *base-set method* transfer to any substrate; the *geometry* — axes in
 ℝ³, amplitudes sized against `R = 1` and inertia `(1, 2, 3)` — does not. Rows authored here
@@ -151,13 +154,15 @@ norm; `amplitude` multiplies `H` linearly for every kind** (twist wires as
 two-thirds of it. Recorded-results impact: none — every recorded twist ran at amplitude
 1.0, where the conventions coincide.
 
-**Duration is scoped (A4).** `Symbol.duration` is honored by `run_word` only; the batched
-harness behind the ensemble — which is what bars 1, 3, 4 and the battery's ψ-sweep run on —
-uses the shared pinned schedule and **silently ignores it** (v1's own worked example `t`
-would have run at 0.5 in every ensemble result, without an error). Until the batched path
-gains documented per-symbol-duration support, the duration column is legal **only** for
-per-word runs, and the battery flags any authored duration with a scope warning. Decide the
-upgrade before authoring that column in earnest.
+**Duration is first-class per-word; the batched path refuses it (A4 — resolved 2026-08-27,
+v2.1).** `Symbol.duration` is honored by `run_word`, and the battery (CORE-SPEC §9.19) runs
+entirely on per-word paths, so authored durations are legal and load-bearing everywhere the
+content is measured. The batched harness (`run_words_batched`, behind `driven_ensemble`)
+keeps its shared pinned schedule and now **raises** (`ValueError`, naming the offending
+symbols) when any symbol carries a duration — v2's "silently ignores it" failure mode is
+impossible by construction. §9.16's recorded default-alphabet ensemble is untouched (its
+symbols carry no durations; the guard is inert there). Batched per-symbol-duration support
+remains unbuilt — no framework ahead of demonstrated need; the error message points here.
 
 **Names are single codepoints (A7)** wherever string-words are used (the sin²-word path
 iterates characters). v1's `x̄` example is two codepoints and would split into `x` plus a
