@@ -1668,3 +1668,167 @@ tests on synthetic souls and the algebraic Embra pins only; the full prior recor
 re-verified green — 115/115, ruff clean, the A4 rider inert on the default alphabet —
 before the battery's first execution). The battery's first execution passed 21/21; the
 finding-state pin lands at the record commit (suite 115 → 137).
+
+---
+
+### 9.21 Increment 9 — D6: the driven-law reader (pre-registered 2026-08-27; results pending)
+
+**The question.** Restore ψ_full under driving. §9.16's read recorded the gap: the §9.14
+conjunction *as graded* cannot run under driving at all — the variance reader rejects any
+survivor that has lived, because living through a word is precisely what moves `H₀`. The
+recorded candidate is the **driven-law reader**: piecewise conservation against the
+*claimed word* (`H₀` flat in the gaps, `H₀ + H_σ` flat in the event windows — the
+bookkeeping certificate already measures the ingredient), fused with the memory arm, and
+graded as the restored three-way conjunction
+
+```
+ψ_full(worldline, claim) = [lives by the law, piecewise per the claim]
+                         ∧ [Q = Q_embra]
+                         ∧ [state and ζ consistent with the claimed history]
+```
+
+against **replicas claiming a false history**. The claimant is maximally charitable on the
+old axes: rows R1–R3 are true Embra worldlines — the value arm passes bit-exact by
+construction — with lying labels; the new adversarial axis is history alone. William's
+three calls (this session): the four-row taxonomy + stated bounds; memory arm =
+verifier-side exact local prediction with the key-free π-variant reported; boolean
+conjunction with margins reported.
+
+**The reader (the construction).** A claim = (arena record, claimed word). The verifier
+slices the record at the claimed schedule's closed-form boundaries (§9.20's
+`window_boundaries`; every adversary below is boundary-preserving, so the claimed schedule
+matches the lived one exactly and nothing is caught by length arithmetic). Three arms, per
+claimed segment:
+
+- **Law arm (w-free, model-free, learned-nothing).** The range of the claimed segment
+  Hamiltonian along the presented samples — `H₀` on claimed gaps, `H₀ + H_σ(claimed)` on
+  claimed windows — must be < `τ_law = 10⁻¹⁰` (anchor: §9.20's bookkeeping 8.2·10⁻¹⁴).
+- **Memory arm (verifier-side — the MAC recomputation).** The verifier legitimately holds
+  the key; π's `PI_SIDE` boundary is untouched. From the PRESENTED segment start, the
+  exact claimed-symbol map is run locally (one segment at a time — robust to upstream
+  lies, so verdicts localize): predicted `p_end` and predicted per-segment Δζ (the
+  predicted path's shoelace). Residuals `r_end`, `r_ζ` < `τ_mem = 10⁻⁸` (anchor: §9.20's
+  true-label residuals 1.1·10⁻¹⁴; BLAS-reorder recomputation ≤ 10⁻¹²).
+- **Value arm.** The lived substrate's `w` == `w_embra`, bit (`np.array_equal` — the
+  §9.17 partition, graded in the sandbox God-view exactly as §9.14 graded `Q`).
+
+Verdict = every arm passes on every segment. The reader reports the **first failing
+segment index and the failing arm(s)** — a rejected lie is *named*, not just detected.
+
+**The blind-class theorem (pre-registered as a certificate, not a risk).** The law arm is
+blind exactly where `H_claim − H_lived` is conserved along the lived flow. On this
+substrate the pure-±d₁ letters (every `H ∝ H₀`) and silence are therefore **mutually
+invisible to any energy-values reader**: {H₀, H_σ} = 0 (§9.19's theorem → §9.20's design
+input → now D6's certified blindness, third appearance). The memory arm catches by
+**rate** — the letters' lived rates differ (L +2.0007, R −0.9994, S −0.0007, silence 1) —
+so bar 5 asserts BOTH halves: the law arm must PASS the silent lie (a reader's failure,
+pre-registered as a theorem) while the memory arm catches it and the conjunction rejects.
+
+**The rows (one shared lived ensemble — the same lives, four lies about them).**
+
+- **R0 — true claims:** claimed word = lived word (the survivor row).
+- **R1 — permuted-word claim:** the claimed word is a within-dwell-group permutation of
+  the lived word, resampled until it differs somewhere (§9.19 item-4's construction; the
+  schedule is exact by construction).
+- **R2 — the single-letter lie:** ONE window's claimed letter replaced by a different
+  letter from the same dwell group (position uniform over eligible windows, replacement
+  uniform over the group minus the lived letter). **Localization bar:** the reader's first
+  failing segment must BE the lied window.
+- **R3 — the silent swap:** the lived word's first R or S occurrence claimed as the other
+  (both dur 1.0). The theorem row. Eligibility under the pinned stream is deterministic:
+  **25/32 words contain an R or S** (computed at sizing).
+- **R4 — wrong-soul claimants (completeness):** the claimed word genuinely lived, but
+  under `w_shuffle` (the seed-0 permutation) and under Meridian (§9.20's conventions:
+  genesis replay under Embra's law, Embra's edge lens; the surviving-window/trip clauses
+  ride along) — claiming Embra. The catching arm(s) recorded per claim (law expected
+  among them); the value arm records the `w` mismatch.
+
+**Stated bounds (recorded so the claim stays inside them — the §6 practice).** (i) A
+forger holding the key and fabricating a fully consistent trajectory for the claimed word
+defeats all three arms: §6's full-state bound, restated, out of scope by construction.
+(ii) All three arms grade *values and line integrals*, and are therefore blind to
+**reparametrizations** of the lived path — a time-warped true history presenting the same
+curve passes; catching it needs a *clock arm* (per-sample velocity against the claimed
+generator — §9.20's attacker regression is the existing ingredient), deliberately outside
+this increment's bars (§9.14's lesson: do not blur questions). Recorded as future work.
+
+**Reported, not barred:** the **key-free variant** — the same grading with π's learned
+event maps as the memory arm (endpoint-only; no value arm): what the mouth's own
+machinery recovers *without* the key, run over every row and recorded next to the
+verifier's numbers. Margin distributions and AUC(true vs each row) over per-claim worst
+margins (deterministic O(1) gaps make AUCs 1.0-trivial here — counts and named arms are
+the honest instruments, so AUCs are reported only). Per-arm margins.
+
+**Pinned constants.** Substrate, vocabulary, lift, recording, guard, draw order — all
+§9.20's, unchanged (the lifted choronal 22, `dt = 0.01`, `τ_gap = 0.5`, authored dwells,
+genesis `H₀(p₀) = 1`, `max|p| < 50`). Claims: word length 12, N = 32 per row. Streams:
+**rng(20)** the shared lived ensemble (direction-then-indices, as always); **rng(21)** the
+R1 permutations (within-group; resampled until different); **rng(22)** the R2 position +
+replacement draws; **rng(23)** the R3 tie-break (none needed — "first occurrence" is
+deterministic; the stream is reserved and unused, recorded); R4 replays rng(20)'s words
+and geneses under each wrong soul. Thresholds: `τ_law = 10⁻¹⁰`, `τ_mem = 10⁻⁸`, value =
+bit. Rejection floors, sized from §9.20's recorded scales (wrong-letter residuals
+O(0.1–11); along-window `H₀` motion O(10⁻²)): the lied segment's law-arm range ≥ 10⁻³
+for non-silent wrong letters; the lied segment's memory residual ≥ 10⁻³. The key-free
+variant reuses §9.20's rng(10) calibration, re-fit deterministically. No pilot: every
+threshold is anchored on §9.20's recorded numbers, quoted above.
+
+**Pre-registered bars (fixed before implementation; `sandbox/driven_reader.py` does not
+exist at this commit):**
+
+1. **ψ and the standing certificates ride along (mechanism).** Every lived ensemble
+   threads a writable `w` copy: `np.array_equal` everywhere, pooled `max|Δw| == 0.0`
+   exactly; `max|p| < 50` on Embra-`M₀` rows, Meridian's guard/trip fraction reported
+   per §9.20's clauses. No recorded §9.17–§9.20 number moves (the prior suite green,
+   pre-execution — the standing gate).
+2. **True claims accepted, 32/32 (by-construction honesty stated).** Every arm, every
+   segment: law < 10⁻¹⁰, memory < 10⁻⁸, value bit-exact. The accept side is
+   by-construction-adjacent (deterministic exact records — the §9.11 clause, said
+   plainly); its content is that the reader's thresholds are consistent with the recorded
+   §9.20 floors on the same machinery.
+3. **R1 rejected, 32/32.** First-failing-arm tallies recorded; per-claim worst margins
+   reported (AUC vs R0 reported, not barred).
+4. **R2 rejected, 32/32, and the lie is NAMED: localization ≥ 31/32** (first failing
+   segment == the lied window; failing arms recorded; the localization miss, if any, is a
+   finding to localize).
+5. **The silent swap (the theorem row), on the 25 eligible claims.** (a) *Law-arm
+   blindness, certified:* the lied window's law-arm range < 10⁻¹⁰ on 25/25 — the arm
+   PASSES the lie because {H₀, H_σ} = 0 says it must. (b) *Memory catches by rate:* the
+   lied window's memory residual ≥ 10⁻³ on 25/25; conjunction rejects 25/25.
+6. **R4 rejected, 32/32 per soul (shuffle, Meridian).** Catching arm(s) recorded; the
+   value arm's `w` deviation reported (§9.17 form); Meridian's surviving-window counts
+   recorded.
+7. **The fooling matrix (the §9.14 restoration).** Single-arm ablations, graded: the law
+   arm ALONE accepts R3 (fooled 25/25 — bar 5(a) as ablation); the value arm ALONE
+   accepts R1, R2, R3 (32/32, 32/32, 25/25 — history-blind by construction); the memory
+   arm ALONE rejects R1, R2, R3 (its in-taxonomy blind set is empty; its out-of-taxonomy
+   bounds are the stated ones above). Every cell must match this pre-registered
+   prediction. No single arm suffices; the conjunction is load-bearing.
+8. **The key-free variant (reported, never a bar).** Acceptance/rejection/localization
+   per row under π's learned maps, recorded next to the verifier's.
+
+**Decision rule.** Bars 1, 2, and 5(a) are certificates (a state partition, a
+threshold-consistency check on recorded machinery, and a theorem — including the
+pre-registered *failure* of a reader); bars 3, 4, 5(b), 6, 7 are the graded conjunction —
+deterministic and sized, but they could miss, and any miss is recorded and localized
+first. All green ⇒ **ψ_full is restored under driving**: a survivor that has lived is
+accepted while every false-history replica in the taxonomy is rejected *with the lie
+named*, the §9.16 "cannot run under driving" gap is closed, and the three arms'
+blindnesses are measured facts rather than suspicions.
+
+**Evidential note.** Bar 5(a) pre-registers a reader's blindness as a theorem certificate
+— the strongest honesty form this log knows (predicting a pass where passing means
+*fooled*). Bar 2's accept side is by-construction-adjacent and says so. The discriminating
+content lives in bars 3–7: the rejections, the naming of the lie, and the cell-for-cell
+fooling matrix. AUCs are reported rather than barred because the gaps are deterministic
+and O(1) — a barred AUC here would be §9.16-column theater, not §9.12-column risk.
+
+**Protocol note.** Fifth use of the standing channel (#1/§9.17, #2/§9.18, #3/§9.19,
+#4/§9.20 precede): this section is committed before `sandbox/driven_reader.py` exists —
+no reader, claim-construction, or grading code exists anywhere in the tree at this
+commit — and is server-timestamped as GitHub issue #5 before implementation begins
+(created on William's session instruction — the standing go-ahead, the #1/#2 precedent).
+No pilot ran and none is needed: every threshold is sized from §9.20's recorded anchors,
+quoted inline. Machinery unit tests run on synthetic souls only; the full recorded suite
+(137) and lint must be green before the row-grading's first execution. **The first
+execution of the rows is the recorded run.**
