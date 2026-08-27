@@ -1832,3 +1832,53 @@ No pilot ran and none is needed: every threshold is sized from §9.20's recorded
 quoted inline. Machinery unit tests run on synthetic souls only; the full recorded suite
 (137) and lint must be green before the row-grading's first execution. **The first
 execution of the rows is the recorded run.**
+
+**Results (recorded 2026-08-27 — the first execution; every pre-registered bar passed;
+suite 153/153).**
+
+| bar | pre-registered | measured |
+|---|---|---|
+| 1 · ψ under every lived ensemble / guards | bit-equal; < 50 Embra-`M₀` | **✓ / max\|p\| 2.980, shuffle 1.857; Meridian 687.2 REPORTED** (ran hot as sized; surviving segments 0.980) |
+| 2 · R0 true claims | 32/32; law < 10⁻¹⁰; memory < 10⁻⁸ | **32/32; 2.8·10⁻¹⁴; 0.0 exactly** (the local MAC recomputation reproduces the presented record bit-for-bit) |
+| 3 · R1 permuted word | rejected 32/32 | **32/32**; median worst residual 3.442 |
+| 4 · R2 single-letter lie / localization | rejected 32/32 / ≥ 31/32 | **32/32 / 32/32 — the lie is named every time** |
+| 5 · R3 the silent swap (25 eligible) | law FOOLED 25/25 (< 10⁻¹⁰) ∧ memory ≥ 10⁻³ ∧ rejected | **25/25 / 25/25 / 25/25** — the theorem certificate landed exactly |
+| 6 · R4 wrong souls | rejected 32/32 each; arms recorded | **32/32 / 32/32**; shuffle caught by memory+value, **NOT law (finding below)**; Meridian by law+memory+value |
+| 7 · the fooling matrix | pre-registered cells | **cell-for-cell**: law×R3 = 25/25 fooled; value×{R1,R2,R3} = 32/32/25 fooled; memory×{R1,R2,R3} = 0/0/0 — plus two recorded cells beyond the predictions (below) |
+| 8 · key-free variant (reported) | recorded | **accepts R0 32/32; rejects R1 0/32, R2 0/32, R3 0/25** — π's learned maps grade the whole taxonomy without the key |
+
+**Read, and the findings.** ψ_full runs under driving: a survivor that has *lived* is
+accepted (the §9.16 "cannot run under driving" gap is closed), every false-history
+replica in the taxonomy is rejected **with the lie named** (localization 32/32), the
+pre-registered theorem certificate landed exactly — the law arm passed the silent lie
+25/25 because {H₀, H_σ} = 0 says it must, and the memory arm caught every one of those
+by rate — and no single arm suffices: the fooling matrix matches the pre-registered
+cells cell-for-cell. Two cells beyond the predictions are the increment's unplanned
+findings, both structural. **First and headline: the law arm is bracket-blind.** The
+shuffle row's law arm was fooled 32/32 — the prose expectation ("law expected among
+them") was wrong for that row and is recorded as such, §9.19-style — and the reason is
+a theorem in plain sight: conservation of the claimed Hamiltonian under its own flow
+holds for ANY bracket ({H, H} = 0 for every `w`), so piecewise conservation certifies
+*what was lived* (the Hamiltonian function — Meridian's law arm caught only because its
+`H₀` is a different function), never *which soul lived it*. The arm semantics sharpen
+into a clean division of labor: **the law arm certifies the event, the memory arm
+certifies the manner of living it (the bracket — rate, path, sweep), the value arm
+certifies the soul.** History alone needs law+memory; soul under driving needs
+memory+value; the conjunction needs all three — measured, not argued. Second: one R2
+claim (1/32) drew its replacement inside the silent pair and was law-blind by the same
+theorem — the within-group replacement pool contains the silent letters, so bar 5's
+theorem leaks into R2 exactly as often as the draw lands there; it was rejected and
+localized anyway (memory). Reported alongside: the **key-free variant graded the entire
+taxonomy correctly** — π's learned event maps, holding no key, accept every true claim
+and reject every lie — the mouth can notarize its own history on this substrate
+(deterministic exact windows; the §9.11 clause rides along), which sets up the D-item
+question of what survives noise. The clock-arm bound stands as stated: all of this
+grades values and line integrals; a time-warped true history remains out of scope by
+construction.
+
+**Executed as declared (recorded 2026-08-27):** pre-registration `7603cb4` → GitHub
+issue #5 (created on William's session instruction — the standing go-ahead) →
+implementation `1aed36d`, agent-generated from the committed section (8 machinery tests
+on the synthetic soul only; the full prior recorded suite re-verified green — 137/137,
+ruff clean — before the rows' first execution). The rows' first execution passed 15/15;
+the finding-state pin lands at the record commit (suite 137 → 153).

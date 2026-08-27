@@ -241,3 +241,37 @@ def test_bar7_fooling_matrix(conjunction):
     assert f["R1"]["value"] == 32 and f["R2"]["value"] == 32 and f["R3"]["value"] == 25
     assert f["R1"]["memory"] == 0 and f["R2"]["memory"] == 0 and f["R3"]["memory"] == 0
     assert f["R4-shuffle"]["value"] == 0 and f["R4-meridian"]["value"] == 0
+
+
+def test_recorded_findings_pinned(conjunction):
+    """The §9.21 first-execution finding state, pinned (recorded 2026-08-27).
+
+    ψ_full runs under driving: true claims 32/32 with the memory arm's local MAC
+    recomputation reproducing the record EXACTLY (worst residual 0.0 — same maps,
+    same order of operations); every lie rejected and named (localization 32/32);
+    the silent-swap theorem certificate 25/25 on all three clauses. The headline
+    unplanned finding — THE LAW ARM IS BRACKET-BLIND: conservation of the claimed
+    Hamiltonian holds under any w ({H,H} = 0 for every bracket), so the shuffle
+    row's law arm is fooled 32/32 and the arm semantics sharpen — law certifies
+    the event, memory the manner of living it, value the soul. One R2 claim drew
+    its replacement inside the silent pair (law-blind by the same theorem, caught
+    by memory). The key-free variant graded the whole taxonomy without the key."""
+    c = conjunction
+    r0 = c["rows"]["R0"]
+    assert max(g["worst_mem"] for g in r0) == 0.0
+    assert max(g["worst_law"] for g in r0) < 1e-13
+    hits = sum(g["first_fail"] == k for g, k in
+               zip(c["rows"]["R2"], c["lie_index"]["R2"], strict=True))
+    assert hits == 32
+    assert c["n_r3"] == 25
+    f = c["fooling"]
+    assert f["R4-shuffle"]["law"] == 32              # bracket-blindness, the finding
+    assert f["R4-meridian"]["law"] == 0              # a different H0 FUNCTION is seen
+    assert f["R2"]["law"] == 1                       # the silent-pair replacement draw
+    assert f["R1"]["law"] == 0
+    assert c["r4_guard"]["meridian"] == pytest.approx(687.2, rel=1e-2)
+    assert c["r4_guard"]["shuffle"] == pytest.approx(1.857, rel=1e-2)
+    assert c["max_abs_p"] == pytest.approx(2.980, rel=1e-2)
+    assert c["keyfree"] == {"R0": 32, "R1": 0, "R2": 0, "R3": 0}
+    med_r1 = float(np.median([g["worst_mem"] for g in c["rows"]["R1"]]))
+    assert med_r1 == pytest.approx(3.442, rel=1e-2)

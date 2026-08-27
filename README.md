@@ -143,13 +143,21 @@ The crux, answered on this substrate: **an on-substrate driven trajectory is sym
 
 *Left: held-out confusion — the diagonal is the whole story (pooled 1.0000, MI saturated; the mean-template contrast decodes 0.44). Middle: the four wrong-`w` rows — margins collapse and residuals blow up while forced-choice accuracy alone under-measures it (the pre-named rate-decoding finding). Right: the silent letters, told apart through the bracket at 10⁻¹⁴ energy flatness; the energy channel is blind.*
 
-**Next:** D6, the driven-law reader (increment 9): piecewise conservation against the *claimed* word — `H₀` flat in the gaps, `H₀ + H_σ` flat in the event windows — fusing the law arm with the memory arm, graded as the restored three-way conjunction against a replica claiming a **false history**, on the recording machinery π just built. (π's `H₀`-trace baseline was a control, not D6.) The `n + m` graph-substrate authoring act ([docs/ALPHABET-AUTHORING.md](docs/ALPHABET-AUTHORING.md) §8) stays open as content, feeding π's vocabulary when it lands.
+### The driven-law reader — ψ_full runs under driving (CORE-SPEC §9.21)
+
+The §9.16-recorded gap closes: the §9.14 conjunction *as graded* rejected any survivor that had lived (living moves `H₀`), so D6 restores it as the **driven-law reader** — piecewise conservation against the *claimed word* (`H₀` flat in claimed gaps, `H₀ + H_σ` flat in claimed windows), fused with a verifier-side **memory arm** (the MAC recomputation: the exact claimed-symbol map run locally from each presented segment start, predicting `p_end` *and* the segment's ζ) and the bit-level **value arm**. A claim is (arena record, claimed word); the verdict is a boolean conjunction and a rejected lie is **named** — first failing segment and arms. Fifth use of the protocol (bars [`7603cb4`](docs/CORE-SPEC.md) → [issue #5](https://github.com/Ward-Software-Defined-Systems/embraOS-QNM-Core/issues/5) → implementation), **every pre-registered bar green on the first execution**, graded on one shared lived ensemble — *the same lives, four lies about them*, all boundary-preserving: true claims accepted 32/32 (the local recomputation reproduces the record **exactly** — worst residual 0.0); the permuted-word claim rejected 32/32; the single-letter lie rejected **and localized 32/32**; the pre-registered theorem certificate landed exactly — the law arm *must* pass the silent swap R↔S ({H₀, H_σ} = 0) and did, 25/25, while the memory arm caught every one **by rate**; wrong-soul claimants rejected 32/32 each. The fooling matrix matches its pre-registered cells cell-for-cell — no single arm suffices. The unplanned headline finding is structural: **the law arm is bracket-blind** (conservation of the claimed Hamiltonian holds under *any* `w` — the shuffle row fooled it 32/32), so the arms divide cleanly: **law certifies the event, memory certifies the manner of living it, value certifies the soul.** And the reported key-free variant — π's learned maps, holding no key — graded the entire taxonomy correctly: the mouth can notarize its own history on this substrate.
+
+![the driven-law reader grades the false histories](sandbox/figures/driven_reader.png)
+
+*Left: the fooling matrix — single-arm accept rates; the red cells are the certified blindnesses (law×R3 by theorem, law×shuffle by bracket-blindness, value×history by construction). Middle: worst memory residuals per claim — truth at the float floor, every lie decades above. Right: the lie is named — first failing segment vs the lied window, 32/32 on the diagonal.*
+
+**Next:** the two remaining conjuncts of the pre-registerable "satisfied with the core" bar — the **learned `H_θ` at MLP scope** (the "self"; needs the implicit-midpoint integrator for non-quadratic `H`) with specificity on the authored geometry, and the **`n + m` graph-substrate authoring act** ([docs/ALPHABET-AUTHORING.md](docs/ALPHABET-AUTHORING.md) §8, content — π's vocabulary is ready for it). Recorded for later: the *clock arm* (per-sample velocity against the claimed generator — every §9.21 arm grades values and line integrals, so a time-warped true history is out of scope by construction).
 
 ### Reproduce
 
 ```bash
 uv sync --extra dev                     # add --extra learn for the jax MLP (phase two)
-uv run pytest                           # 137 tests: conservation · replica · graph invariants · dynamical · conjunction · holonomy · the Casimir toy · the 𝔤(G)* port · content & genesis · the authored alphabet · the readout π (+ learned-H, skipped without jax)
+uv run pytest                           # 153 tests: conservation · replica · graph invariants · dynamical · conjunction · holonomy · the Casimir toy · the 𝔤(G)* port · content & genesis · the authored alphabet · the readout π · the driven-law reader (+ learned-H, skipped without jax)
 uv run python -m sandbox.demo           # phase one: the replica figure + headline numbers
 uv run python -m sandbox.demo_phase2    # phase two, end to end: static (fails) · dynamical · learned H_θ · conjunction · memory ζ; regenerates both figures
 uv run python -m sandbox.demo_casimir   # the input problem: ψ as a Casimir survives every word of Σ (§9.16); regenerates its figure
@@ -157,6 +165,7 @@ uv run python -m sandbox.demo_graph_poisson  # the lift: the identity graph beco
 uv run python -m sandbox.demo_genesis   # content & genesis: the sealed authored charge (§9.18); regenerates its figure
 uv run python -m sandbox.demo_alphabet  # the authored alphabet vs the battery (§9.19); regenerates its figure
 uv run python -m sandbox.demo_readout   # the readout π: the lifted 22 decoded, wrong-w collapse (§9.20); regenerates its figure
+uv run python -m sandbox.demo_driven_reader  # D6: psi_full under driving vs the false histories (§9.21); regenerates its figure
 ```
 
 ### Module map (`sandbox/`)
@@ -171,7 +180,8 @@ uv run python -m sandbox.demo_readout   # the readout π: the lifted 22 decoded,
 | `graph_poisson.py` | 𝔤(G)*: the identity graph AS the bracket — graph-parametric loader (rank/index computed, never assumed) · write-locked `w` (the partition is mechanical) · exact affine stepper · per-edge `ζ ∈ ℝ^E` · `†` = graph surgery · the §9.17 harnesses · the §9.18 sealing (`load_soul`: authored weight tables + typed inertias), graded identity distance, the training guarantee |
 | `alphabet.py` | the authored-alphabet loader seam (`embraos.alphabet/1` → `blend` symbols; the app-mirror Σ₀ mapping) · the §9.19 battery, items 1–9 |
 | `readout.py` | π — the trajectory→symbol readout: the pinned lift (choronal 22 → 𝔤(G)\*) · window recording over the arena · learned per-letter affine event maps (`PI_SIDE`: no `w`, ever) · the wrong-`w` rows · the attacker probe · the §9.20 battery |
-| `demo.py` · `demo_phase2.py` · `demo_casimir.py` · `demo_graph_poisson.py` · `demo_genesis.py` · `demo_alphabet.py` · `demo_readout.py` | the seven runnable results |
+| `driven_reader.py` | D6 — ψ_full under driving: the three-arm claim grader (law = piecewise conservation per the claim, w-free · memory = the verifier's local MAC recomputation, p_end + ζ · value = the bit partition) · the boundary-preserving lie constructors · the fooling matrix · the §9.21 rows |
+| `demo.py` · `demo_phase2.py` · `demo_casimir.py` · `demo_graph_poisson.py` · `demo_genesis.py` · `demo_alphabet.py` · `demo_readout.py` · `demo_driven_reader.py` | the eight runnable results |
 
 Lineage: the falsification program that earned this pivot is the (now-relic) [embraOS-QNM](https://github.com/Ward-Software-Defined-Systems/embraOS-QNM); the formal spine is the [Epoch Project](https://github.com/Ward-Software-Defined-Systems/Epoch-Project). The 1999 geometric seed is its own project: [Embra-5D-Framework](https://github.com/Ward-Software-Defined-Systems/Embra-5D-Framework).
 
