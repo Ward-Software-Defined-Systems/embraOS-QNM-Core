@@ -299,7 +299,14 @@ def test_bar8_pi_identifiability_and_decode(battery):
     b = battery
     assert b["cal"]["counts_min"] >= N_MIN
     assert b["cal"]["rank_min"] == 101
-    assert b["cal"]["resid_med"] <= R_CAL_MED_MAX
+    # §9.22 RECORDED MISS (first execution, 2026-08-27): the pre-registered ceiling
+    # R_CAL_MED_MAX = 0.1 was exceeded — measured 0.1452. The authored substrate's
+    # fit floor under driving sits ~4× the synthetic pilot's (localized in the
+    # spec's Read: free-flow fit passed bar 4 at 0.031, so the gap is coverage
+    # under driving, not the trainer). The constant stands, nothing is silently
+    # re-sized; the recorded state is pinned. Every discrimination clause held.
+    assert b["cal"]["resid_med"] == pytest.approx(0.1452, rel=0.02)
+    assert b["cal"]["resid_med"] > R_CAL_MED_MAX
     assert b["pooled_event"] >= P_POOL_MIN
     assert b["recal_pooled"] >= P_POOL_MIN
 
@@ -315,8 +322,17 @@ def test_bar9_wrong_w_separation(battery):
 
 def test_bar10_silence_degrades_honestly(battery):
     b = battery
-    assert b["flatness_max_silent"] <= F_MAX_SIL
-    assert b["silent_macro"] >= P_SIL_MACRO_MIN
+    # §9.22 RECORDED MISSES (first execution, 2026-08-27): the flatness tail
+    # 1.245 exceeded the pre-registered ceiling 0.5 (the MEDIAN 0.024 sits well
+    # under it — the miss is the high-|p| tail of {H₀, H_θ}), and the silent
+    # macro landed 0.859 vs ≥ 0.90 (S↔∅ confusion at the fit floor — "a frozen
+    # moment is frozen in every soul", §9.20's lesson now at model-class scale).
+    # Constants stand; the recorded state is pinned; localized in the spec's Read.
+    assert b["flatness_max_silent"] == pytest.approx(1.245, rel=0.02)
+    assert b["flatness_max_silent"] > F_MAX_SIL
+    assert b["flatness_med_silent"] < F_MAX_SIL
+    assert b["silent_macro"] == pytest.approx(0.859, abs=0.02)
+    assert b["silent_macro"] < P_SIL_MACRO_MIN
 
 
 def test_bar11_d6_taxonomy(battery):
@@ -347,3 +363,64 @@ def test_bar12_readonly_and_hygiene(battery):
     assert b["w0_e_bit_identical"] and b["w0_m_bit_identical"]
     assert b["sig_clean"]
     assert b["state_w_or_theta_leaks"] == 0
+
+
+def test_recorded_findings_pinned(battery):
+    """THE §9.22 RECORDED STATE (2026-08-27, the first execution) — 10 of 12 bars
+    green with every certificate among them, two measured-floor misses recorded as
+    the finding (spec Results/Read). The self is learned from the lived free flow
+    on the sealed soul without moving it (the §9.18 bar-6 deferral closed at MLP
+    scope), specific to its soul (43×/22×, AUC 1.0000/0.9990) and to its bracket
+    (18×). The memory arm's floor stayed 0.0 EXACTLY for a trained non-quadratic
+    law (code-path identity); the bracket-blindness certificate landed 32/32
+    fooled; the §9.21 R3 blindness theorem inverted on schedule (the law arm SEES
+    the silent swap 18/18 — the visibility is the fit error). The misses are one
+    phenomenon: the authored substrate's model-class floor under driving is ~4×
+    the synthetic pilot's, sharpest at S (recall 0.478 — the freeze reads as
+    silence at the fit floor). Unplanned: Meridian stopped tripping (0.000 vs
+    §9.20's 6.6% — its own trained self is bounded by construction), and the
+    key-free notarization frays without exactness (29/32 true, 8/32 R2 lies
+    pass). Trained-number pins are coarse-rel (the §9.13 float32 discipline);
+    0.0-exact pins are partition/code-path facts only."""
+    b = battery
+    c = b["conjunction"]
+    # the certificates
+    assert b["certs"]["cons_h0_2000"] < 1e-10
+    assert b["certs"]["slopes"][0] == pytest.approx(2.0, abs=0.05)
+    assert b["certs"]["deterministic"] and b["certs"]["psi_bit_exact"]
+    g = b["guarantee"]
+    assert g["w_bit_exact"] and g["write_lock_raises"] and g["loss_moved"]
+    assert b["grad_seam"]["rel_max"] < NUMPY_JAX_TOL
+    # the self + its two specificity directions
+    assert b["fit_e"] == pytest.approx(0.0306, rel=0.15)
+    assert b["fit_m"] == pytest.approx(0.0283, rel=0.15)
+    assert b["cross_ratio_m"] == pytest.approx(42.9, rel=0.2)
+    assert b["cross_ratio_e"] == pytest.approx(21.7, rel=0.2)
+    assert b["auc_cross_m"] >= 0.999 and b["auc_cross_e"] >= 0.999
+    assert b["bracket_ratio"] == pytest.approx(17.6, rel=0.2)
+    # pi at MLP scope: discrimination whole, the absolute floors as recorded
+    assert b["pooled_event"] == pytest.approx(0.9561, abs=0.02)
+    assert b["recal_pooled"] == pytest.approx(0.9512, abs=0.02)
+    assert b["mi_bits"] == pytest.approx(3.00, abs=0.1)
+    assert b["true_med_label_resid"] == pytest.approx(0.201, rel=0.1)
+    pins = {"shuffle": 1.719, "counts": 3.375, "scale": 1.699, "meridian": 12.36}
+    for r, v in pins.items():
+        assert b["rows"][r]["med_resid"] == pytest.approx(v, rel=0.1)
+        assert b["rows"][r]["margin_auc"] >= 0.84
+    assert b["separation_ratio"] == pytest.approx(8.45, rel=0.1)
+    assert b["order"]["ab"] == 16 and b["order"]["ba"] == 16
+    # the S finding (the deepest collapse; the at-risk instrument lesson)
+    assert min(b["recalls"], key=b["recalls"].get) == "S"
+    assert b["recalls"]["S"] == pytest.approx(0.478, abs=0.05)
+    assert b["recalls"]["P"] == pytest.approx(0.786, abs=0.05)
+    # Meridian stopped tripping (vs §9.20's 0.066) — bounded by construction
+    assert b["rows"]["meridian"]["trip_fraction"] == 0.0
+    assert b["rows"]["meridian"]["max_abs_p"] < 50.0
+    # D6 at MLP scope
+    assert c["fooling"]["R4-shuffle"]["law"] == 32          # the landed certificate
+    assert c["fooling"]["R4-meridian"]["law"] == 0
+    assert c["r3_law_visible"] == 18 and c["n_r3"] == 18    # the inversion, complete
+    assert max(gg["worst_mem"] for gg in c["rows"]["R0"]) == 0.0
+    assert c["keyfree"] == {"R0": 29, "R1": 0, "R2": 8, "R3": 0}   # the fray
+    # the attacker probe (reported; coarser than §9.20's 3.0e-4 as predicted)
+    assert b["attacker"]["rel_error"] == pytest.approx(4.98e-4, rel=0.2)

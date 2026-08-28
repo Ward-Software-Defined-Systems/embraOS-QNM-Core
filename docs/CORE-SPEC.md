@@ -2158,3 +2158,78 @@ without the `learn` extra, the §9.13 convention); the full recorded suite (153)
 must be green, with the threaded kwargs certified inert, before the battery's first
 execution. **The first authored training run and the battery's first execution are the
 recorded run.**
+
+**Results (recorded 2026-08-27 — the first execution; 10 of 12 bars passed, every
+certificate among them; TWO measured-floor bars missed and are recorded as the finding,
+the §9.12 clause; suite 186/186 with the recorded state pinned).**
+
+| bar | pre-registered | measured |
+|---|---|---|
+| 1 · ψ + solver under every ensemble | bit-equal; no home raise | **✓ everywhere** (training, π cal/held/recal, all four rows, D6, order, attacker); home trips **0.0**; iterations ≤ **8** (cap 64) |
+| 2 · midpoint certificates | < 10⁻¹⁰; slope 2 ± 0.1; bit-deterministic | **2.7·10⁻¹⁵ / 2.000, 2.000 / ✓ / ψ ✓** — the quadratic law through the non-quadratic path reproduces the exact stepper's story |
+| 3 · the training guarantee at MLP scope | `w` bit-identical; lock; loss moved | **✓ / ✓ / 9.198 → 5.244** over 20 interleaved updates — §9.18 bar 6's deferral is CLOSED |
+| 4 · held-out fit | ≤ 0.08 per soul | **Embra 3.06·10⁻², Meridian 2.83·10⁻²** (numpy-vs-jax ∇ seam 7.0·10⁻⁷) |
+| 5 · architectural coercivity | V_θ ≥ 0; max\|p\| < 50 home | **✓ (probe min 35.8) / 5.13**; ε₀-share of H_θ 0.46; Meridian max\|p\| 23.2 REPORTED |
+| 6 · cross-soul specificity | ≥ 10× home; AUC ≥ 0.99 | **43× / 22×; AUC 1.0000 / 0.9990** — the learned law is order-unity wrong for the soul it did not live in |
+| 7 · bracket specificity | wrong-J refit ≥ 5× | **18×** (0.539 vs 0.031) — the loss knows which bracket it lived through |
+| 8 · π identifiability + decode | counts/rank; cal median ≤ 0.1; pooled ≥ 0.80; recal ≥ 0.80 | 206 / 101 ✓; **cal median 0.145 — MISSED** (tail q99.9 1.54, max 9.64 reported); **pooled 0.9561 ✓; recal 0.9512 ✓**; MI 3.00 of 3.16 bits |
+| 9 · wrong-`w` separation | home ≤ 0.3; rows ≥ 0.8; ratio ≥ 4; AUC ≥ 0.70; order ≥ 14/16 | **0.201 / 1.70–12.36 / 8.5× / 0.846–0.985 / 16/16 · 16/16** — the pair of absolutes held whole |
+| 10 · silence degrades honestly | flatness ≤ 0.5; macro ≥ 0.90 | median 0.024 ✓ but **tail max 1.245 — MISSED**; **macro 0.859 — MISSED** (S recall 0.478 — the freeze reads as silence at the fit floor); H₀-baseline 0.248 ≈ chance, still blind |
+| 11 · D6 re-staged | R0 32/32 mem 0.0; lies rejected; R4-shuffle law FOOLED 32/32 | **R0 32/32, memory 0.0 EXACTLY** (law 3.9·10⁻⁴ < 10⁻³); **R1 32/32; R2 32/32 + localization 32/32; R3 18/18 rejected, memory 18/18** (law arm SEES the swap 18/18 — min range 1.21·10⁻³, 21% over τ); **R4-shuffle 32/32 with law fooled 32/32 — the bracket-blindness certificate LANDED**; R4-Meridian 32/32 (law fooled 0/32, as expected) |
+| 12 · read-only + hygiene | bit; clean; 0 leaks | **✓ / ✓ (get_type_hints) / 0** (w- and θ-leak scans) |
+
+**Read, and the findings.** The self is learned: from lived experience (the free flow,
+central-difference labels — the record, never the generator), on the sealed soul,
+without moving it — `w` bit-identical through training, rollouts, and every ensemble
+(bar 3 closes §9.18 bar 6's stated deferral at the promised scope) — and it is
+**specific in both pre-registered directions**: 43×/22× against the wrong soul (AUC
+1.0000/0.9990) and 18× against the wrong bracket. The integrator's conservation story is
+certified, not assumed (2.7·10⁻¹⁵ on the quadratic cross-check; slopes 2.000; ψ by the
+partition everywhere), and the second pass-where-passing-means-fooled certificate in
+this log's history **landed exactly**: the shuffle row's law arm was fooled 32/32
+because {H_θ, H_θ} = 0 under any `w` — §9.21's unplanned bracket-blindness finding is
+now a predicted theorem. The §9.21 R3 blindness theorem **inverted on schedule**: at MLP
+scope the law arm SEES the silent swap 18/18 — the visibility IS {H₀, H_θ}, the fit
+error showing through the algebra — though its closest claim cleared τ_law by only 21%,
+so the count is the fit-quality gauge the section said it would be, not a margin to
+lean on. The memory arm's floor stayed **0.0 exactly** at both R0 scales: the committed
+numerical flow is bit-reproducible for a trained non-quadratic law — determinism, not
+affinity, was always the mechanism. **The two recorded misses are one phenomenon and
+localize cleanly:** the authored substrate's model-class floor under DRIVING sits ~4×
+the synthetic pilot's (cal median 0.145 vs the 0.1 ceiling; the flatness tail 1.245 vs
+0.5 while its median 0.024 sits well under) — and bar 4's free-flow fit PASSED at
+0.031, so the gap is not the trainer but **coverage under driving at authored
+richness**: 22 authored letters pump the arena into regions 256 free trajectories
+undersample (the pilot's lesson (i), returned one scale up; the §9.12 form — a miss
+that names its mechanism). The third missed clause is its sharpest corollary: the
+silent macro landed 0.859 because **S collapsed to 0.478 — the freeze reads as silence
+at the fit floor** ("a frozen moment is frozen in every soul," §9.20's instrument
+lesson, now at model-class scale) — while every discrimination bar held whole: pooled
+0.9561, separation 8.5×, all four wrong worlds quiet in the pre-registered senses,
+order 16/16 both ways, the taxonomy rejected 146/146 lies with every localization.
+Two unplanned findings ride: **Meridian stopped tripping** (0.000 vs §9.20's 6.6%;
+max|p| ≈ 23 under the guard) — a soul living its OWN trained self is bounded by the
+ε₀ floor plus fitted smoothness, so the instability-as-liveness signature belongs to
+the quadratic law, not the soul; and the **key-free notarization frays without
+exactness** (accepts 29/32 true claims, passes 8/32 single-letter lies at τ_keyfree =
+1.0) — the §9.21 deterministic-substrate caveat's boundary is reached with no noise
+added, and the mouth's self-notarization is now measured to NEED the exact substrate.
+One instrument lesson recorded for the next reader: the at-risk predictor
+(map-separation) flagged P (0.786 ✓) but missed S entirely — confusability under model
+error lives in rate-space, not map-space. Reported alongside: the attacker recovers `w`
+to 4.98·10⁻⁴ (coarser than §9.20's 3.0·10⁻⁴, as the O(dt²) mismatch predicted);
+MI 3.00 of 3.16 bits; runtime 700 s (the 320/64 comparability rule met).
+
+**Executed as declared (recorded 2026-08-27):** pre-registration `5698165` → GitHub
+issue #6 (created on William's session go-ahead) → machinery `0e89b1f` (the stepper
+seam + inert threading + `learned_self.py`; 20 machinery tests on synthetic souls only;
+the full prior recorded suite re-verified green — 153/153, ruff clean — with the
+battery unexecuted) → one machinery-phase fix, disclosed (`6dc108c`: a static
+pre-flight — loads and lifts only, the `embra_static` precedent — caught the
+orchestrator lifting the alphabet on Meridian's graph; the frozen §9.20/§9.21
+convention is the SAME events, Embra's lifted symbols, and the fix conformed the
+machinery to the committed section; no bar, threshold, or constant moved) → **the
+battery's first execution: 10 of 12 bars passed; the two misses recorded above, per
+the decision rule** → the recorded-state pins land at the record commit (suite
+153 → 186; the two missed clauses are pinned as recorded negatives with their
+pre-registered constants unchanged — nothing silently re-sized).
