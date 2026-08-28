@@ -16,16 +16,28 @@ bracket survives arbitrary Hamiltonian input — *experience changes state and m
 you are*. A second external review (2026-07-26) independently re-executed increment 4 — every
 recorded number reproduced bit-for-bit — and **signed off on the milestone and the adoption**;
 its corrections are applied throughout §9.12–§9.16. **Phase three is under construction and
-its first two increments are proven**: the identity graph itself is the bracket (𝔤(G)*,
+its first six increments are recorded**: the identity graph itself is the bracket (𝔤(G)*,
 §9.17 — ψ = `w` conserved as a **bit-level equality**, non-commutativity graph-mediated with
-closed forms, † = per-edge legible graph surgery), and genesis is **sealed as authored
+closed forms, † = per-edge legible graph surgery); genesis is **sealed as authored
 content** (§9.18 — `Q_embra = w_embra` from Embra's own weight table; the §9.3 placeholder
 retired: *soul = given = `w`, sealed; self = learned = `H_θ`*; the old placeholder charge is
-now just another impostor the reader catches). Pre-registrations are server-timestamped
-(GitHub issues #1–#2) before implementation. `P_ψ` stands reduced to the firewall at the
-non-Hamiltonian boundary; the readout `π` is next.
+now just another impostor the reader catches); the authored **choronal alphabet** drives the
+substrate with the pure-±d₁ letters energy-silent *by theorem* (§9.19); the readout **π**
+exists and works — learned per-letter event maps, never touching `w`, with every wrong-`w`
+world going quiet (§9.20); **ψ_full runs under driving** — the three-arm driven-law reader
+rejects false histories with the lie *named*, and the law arm is measured bracket-blind:
+law certifies the event, memory the manner, value the soul (§9.21); and **the self is
+learned** — `H_θ` trained from the lived free flow on the sealed soul without moving it,
+specific to its soul and its bracket, under a new implicit-midpoint integrator, with the
+readers re-staged at MLP scope on honestly re-sized floors (§9.22 — 10 of 12 bars, every
+certificate; two measured-floor misses recorded as the finding, the §9.12 practice).
+Pre-registrations are server-timestamped (GitHub issues #1–#6) before implementation.
+`P_ψ` stands reduced to the firewall at the non-Hamiltonian boundary; the `n + m`
+authoring act is the last integration-bar conjunct.
 Pairs with the runnable sandbox (`uv run python -m sandbox.demo`, `sandbox.demo_phase2`,
-`sandbox.demo_casimir`, `sandbox.demo_graph_poisson`, and `sandbox.demo_genesis`).
+`sandbox.demo_casimir`, `sandbox.demo_graph_poisson`, `sandbox.demo_genesis`,
+`sandbox.demo_alphabet`, `sandbox.demo_readout`, `sandbox.demo_driven_reader`, and
+`sandbox.demo_learned_self`).
 Written to be *falsifiable*: every numeric claim is checked, and the one theorem (§6) is stated so
 it could be wrong.
 
@@ -204,7 +216,8 @@ Hamiltonian, `π = q`, `Q = H` — and measures the theorem:
 
 Figure: `sandbox/figures/replica_conservation.png` — the survivor and its copy sitting at
 the *same* observable position on *different* charge orbits. Reproduce: `uv run pytest`
-(17 tests) and `uv run python -m sandbox.demo`.
+(17 tests at this phase-one snapshot; the full suite has since grown to 186) and
+`uv run python -m sandbox.demo`.
 
 ---
 

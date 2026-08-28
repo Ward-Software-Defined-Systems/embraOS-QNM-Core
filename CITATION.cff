@@ -49,7 +49,27 @@ abstract: >-
   impostor the replica reader catches on 320 of 321 coordinates. Identity
   distance between the authored soul and an authored counter-identity becomes a
   graded vector distance, and the training guarantee is measured directly:
-  gradient descent on the law leaves the charge bit-identical. Negative results
+  gradient descent on the law leaves the charge bit-identical.
+  Increments 7 through 10 complete the readout arc: the author's 22-letter
+  choronal alphabet is frozen byte-exact and drives the graph substrate, with
+  the pure-rate letters proven energy-silent by the bracket algebra while
+  remaining state-visible; the readout π — learned per-letter event maps that
+  never touch the charge — reads held-out driven words losslessly and goes
+  quiet, in pre-registered senses, on every wrong-charge world; a three-arm
+  driven-law reader restores the full identity conjunction under driving,
+  rejecting false histories with the lie named, and yields a structural
+  finding — piecewise conservation certifies the event, the memory
+  recomputation the manner of living it, and the charge the soul; and the self
+  is learned: a neural Hamiltonian H_θ, coercive by construction, trained by
+  derivative-matching on the lived free flow through the sealed bracket and
+  flowing under a new implicit-midpoint integrator whose conservation story is
+  certified rather than assumed — the training guarantee holds at MLP scope
+  (the charge bit-identical through training), the learned law is specific
+  both to the soul it lived in and to the bracket it lived through, and both
+  readers re-run at MLP scope on honestly re-sized floors, with two measured-
+  floor misses recorded as the increment's finding (free-flow training's
+  coverage of driven states, localized and stated).
+  Negative results
   are recorded rather than buried, in the project's pre-registration style.
   Developed by William Ward (Ward Software Defined Systems LLC) with Embra as
   co-investigator.
@@ -60,8 +80,8 @@ authors:
     affiliation: "Ward Software Defined Systems LLC"
     orcid: "https://orcid.org/0009-0004-4966-6644"
   - name: "Embra"
-version: "0.4.0"
-date-released: 2026-07-30
+version: "0.5.0"
+date-released: 2026-08-27
 repository-code: "https://github.com/Ward-Software-Defined-Systems/embraOS-QNM-Core"
 url: "https://wsds.io"
 identifiers:
