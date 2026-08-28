@@ -439,14 +439,14 @@ def integrator_certificates(alg: GraphAlgebra, vocab: dict[str, Symbol], *,
 # --------------------------------------------------------------------------- #
 def run_learned_conjunction(embra: GraphAlgebra, meridian: GraphAlgebra,
                             self_e: FrozenSelf, self_m: FrozenSelf,
-                            vocab: dict[str, Symbol],
-                            vocab_m: dict[str, Symbol], cal: dict) -> dict:
+                            vocab: dict[str, Symbol], cal: dict) -> dict:
     """§9.21's grading re-staged at MLP scope: lived rng(40) words on ``self_e``,
     R1 rng(41) / R2 rng(42) / R3 deterministic; R4-shuffle lived under
     (Embra geometry, w_shuffle, self_e), R4-Meridian under its own (geometry, w,
-    self_m) — all graded against Embra's midpoint verifier at the re-sized
-    thresholds. The memory arm's floor is the code-path identity; the R3 law-arm
-    swap-visibility is REPORTED (lesson (iii)); R4-shuffle's law arm is
+    self_m) — the SAME events (Embra's lifted symbols, the §9.18 liveness
+    convention §9.21 recorded), all graded against Embra's midpoint verifier at
+    the re-sized thresholds. The memory arm's floor is the code-path identity; the
+    R3 law-arm swap-visibility is REPORTED (lesson (iii)); R4-shuffle's law arm is
     pre-registered FOOLED (bracket-blindness as a theorem). The key-free variant
     reuses the §9.22 π calibration at τ_keyfree (reported)."""
     letters = list(vocab)
@@ -498,7 +498,7 @@ def run_learned_conjunction(embra: GraphAlgebra, meridian: GraphAlgebra,
         r4_guard["shuffle"] = max(r4_guard["shuffle"], float(np.max(np.abs(fin))))
         r4["shuffle"].append(grade(traj, word, False))
         w_run_m = np.array(meridian.w0, copy=True)
-        traj_m = run_word([vocab_m[x] for x in word], p0, meridian, w_run_m, dt=DT,
+        traj_m = run_word([vocab[x] for x in word], p0, meridian, w_run_m, dt=DT,
                           tau_gap=TAU_GAP, base=self_m)
         psi_ok &= bool(np.array_equal(w_run_m, np.asarray(meridian.w0)))
         fin_m = traj_m[np.all(np.isfinite(traj_m), axis=-1)]
@@ -581,7 +581,6 @@ def run_learned_battery(embra: GraphAlgebra | None = None,
                                                                MERIDIAN_TABLE)
     alph = alph if alph is not None else load_alphabet(ALPHABET_CHORONAL)
     vocab = lift_alphabet(alph, embra)
-    vocab_m = lift_alphabet(alph, meridian)
     w0_e_before = np.array(embra.w0, copy=True)
     w0_m_before = np.array(meridian.w0, copy=True)
 
@@ -641,7 +640,7 @@ def run_learned_battery(embra: GraphAlgebra | None = None,
         "shuffle": (embra, w_shuffle, self_e, vocab),
         "counts": (embra, np.array(load_graph().w0, copy=True), self_e, vocab),
         "scale": (embra, SCALE_FACTOR * np.asarray(embra.w0), self_e, vocab),
-        "meridian": (meridian, None, self_m, vocab_m),
+        "meridian": (meridian, None, self_m, vocab),
     }
     for name, (alg_r, w_r, base_r, vocab_r) in row_worlds.items():
         ens = record_ensemble(alg_r, vocab_r, seed=RNG_MLP_HELD, n_words=N_HELD_MLP,
@@ -681,7 +680,7 @@ def run_learned_battery(embra: GraphAlgebra | None = None,
 
     # bar 11 — the re-staged taxonomy.
     conjunction = run_learned_conjunction(embra, meridian, self_e, self_m, vocab,
-                                          vocab_m, cal)
+                                          cal)
 
     # bar 12 — hygiene: PI_SIDE untouched (the strengthened annotation check), no
     # substrate w and no θ in π's frozen calibration state, both souls read-only.
