@@ -57,6 +57,7 @@ from sandbox.graph_poisson import (  # noqa: E402
     PINNED_Y,
     PINNED_Z,
     GraphAlgebra,
+    HamiltonianLike,
     Symbol,
     _h0,
     _m0,
@@ -197,14 +198,18 @@ def window_boundaries(letters: Sequence[str], durs: Mapping[str, float | None], 
 
 
 def record_word(letters: Sequence[str], p0: Array, alg: GraphAlgebra,
-                vocab: dict[str, Symbol], w: Array, *, edges: Array | None = None) -> dict:
+                vocab: dict[str, Symbol], w: Array, *, edges: Array | None = None,
+                base: HamiltonianLike | None = None) -> dict:
     """One word, fully recorded: per surviving window (finite, inside the pinned
     guard) — ``p_start``, ``p_end``, Δζ through the reader's edge lens, and the
     H₀ stats [ΔH₀, in-window range, mean]; plus the word's certificates
     (``max|p|``, per-event bookkeeping ``|Δ(H₀+H_σ)|``, tripped-window count).
-    The record carries NO `w`."""
+    The record carries NO `w`. ``base`` (§9.22) lives the word on the learned law:
+    the ``h0_stats`` trace stays H₀-based (at MLP scope it IS the silence-degradation
+    instrument — it measures {H₀, H_θ}); the bookkeeping becomes ``|Δ(H_base+H_σ)|``
+    (the midpoint-oscillation certificate). Default path byte-identical."""
     word = [vocab[nm] for nm in letters]
-    traj = run_word(word, p0, alg, w, dt=DT, tau_gap=TAU_GAP)
+    traj = run_word(word, p0, alg, w, dt=DT, tau_gap=TAU_GAP, base=base)
     lens = alg.edges if edges is None else edges
     zc = np.vstack([np.zeros(lens.shape[0]), zeta_edges(traj, lens, cumulative=True)])
     h0 = _h0(alg, traj)
@@ -224,7 +229,11 @@ def record_word(letters: Sequence[str], p0: Array, alg: GraphAlgebra,
         labels.append(lab)
         if lab != GAP_LABEL:
             hs = vocab[lab].h(win)
-            book.append(float(np.abs((h0w[-1] + hs[-1]) - (h0w[0] + hs[0]))))
+            if base is None:
+                book.append(float(np.abs((h0w[-1] + hs[-1]) - (h0w[0] + hs[0]))))
+            else:
+                hb = base.h(win)
+                book.append(float(np.abs((hb[-1] + hs[-1]) - (hb[0] + hs[0]))))
     return {"p_start": np.array(P0), "p_end": np.array(P1), "dzeta": np.array(DZ),
             "h0_stats": np.array(H0S), "labels": labels,
             "max_abs_p": float(np.max(np.abs(traj[np.isfinite(traj)]))),
@@ -234,7 +243,8 @@ def record_word(letters: Sequence[str], p0: Array, alg: GraphAlgebra,
 def record_ensemble(alg: GraphAlgebra, vocab: dict[str, Symbol], *, seed: int,
                     n_words: int, word_len: int = WORD_LEN, w: Array | None = None,
                     edges: Array | None = None,
-                    genesis_alg: GraphAlgebra | None = None) -> dict:
+                    genesis_alg: GraphAlgebra | None = None,
+                    base: HamiltonianLike | None = None) -> dict:
     """The workhorse ensemble (pinned draw order: direction first, letter indices
     second; genesis energy-normalized under ``genesis_alg`` — Embra for every impostor
     replay, so the same lives start from the same points). Threads a WRITABLE copy of
@@ -251,7 +261,8 @@ def record_ensemble(alg: GraphAlgebra, vocab: dict[str, Symbol], *, seed: int,
         idx = rng.integers(0, len(names), word_len)
         u = u / np.linalg.norm(u)
         p0 = u * np.sqrt(E0 / float(_h0(g_alg, u)))
-        rec = record_word([names[i] for i in idx], p0, alg, vocab, w_run, edges=edges)
+        rec = record_word([names[i] for i in idx], p0, alg, vocab, w_run, edges=edges,
+                          base=base)
         P0.append(rec["p_start"])
         P1.append(rec["p_end"])
         DZ.append(rec["dzeta"])
@@ -414,10 +425,14 @@ PI_SIDE: tuple[str, ...] = (
 # --------------------------------------------------------------------------- #
 def attacker_w_recovery(alg: GraphAlgebra, vocab: dict[str, Symbol], *,
                         seed: int = RNG_ATTACK, n_words: int = 1,
-                        word_len: int = WORD_LEN) -> dict:
+                        word_len: int = WORD_LEN,
+                        base: HamiltonianLike | None = None) -> dict:
     """With full-path access, the topology, the law, and the schedule, recover `w`
     by central-difference velocity regression: ``ṗ ≈ J(w)(M₀p + A_σ p + a_σ)`` is
-    linear in `w`. Interior steps only (≥ 2 from any window boundary)."""
+    linear in `w`. Interior steps only (≥ 2 from any window boundary). ``base``
+    (§9.22): the regression stays linear in `w` for any KNOWN generator — the
+    design rows use ``∇H_θ`` evaluations; midpoint trajectories match ``J(w)g``
+    only to O(dt²), so the recovery is expected coarser (reported, never a bar)."""
     rng = np.random.default_rng(seed)
     names = list(vocab)
     m0 = _m0(alg)
@@ -428,12 +443,13 @@ def attacker_w_recovery(alg: GraphAlgebra, vocab: dict[str, Symbol], *,
         u = u / np.linalg.norm(u)
         p0 = u * np.sqrt(E0 / float(_h0(alg, u)))
         letters = [names[i] for i in idx]
-        traj = run_word([vocab[nm] for nm in letters], p0, alg, dt=DT, tau_gap=TAU_GAP)
+        traj = run_word([vocab[nm] for nm in letters], p0, alg, dt=DT, tau_gap=TAU_GAP,
+                        base=base)
         for (t0, t1, lab) in window_boundaries(
                 letters, {n: s.duration for n, s in vocab.items()}):
             sym = vocab.get(lab)
             for k in range(t0 + 2, t1 - 1):
-                g = m0 @ traj[k]
+                g = m0 @ traj[k] if base is None else base.grad_h(traj[k])
                 if sym is not None:
                     g = g + sym.grad_h(traj[k])
                 X = np.zeros((alg.n, alg.m))

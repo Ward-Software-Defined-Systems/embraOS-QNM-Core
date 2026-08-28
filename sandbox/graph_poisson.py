@@ -42,6 +42,7 @@ import json
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Protocol
 
 import numpy as np
 from numpy.typing import NDArray
@@ -70,6 +71,11 @@ PINNED_Y = "precision_over_spectacle"
 PINNED_Z = "always_becoming_never_finished"
 SIN2_WORD = "xyqzxzqy"
 MAX_P_GUARD = 50.0
+# §9.22 midpoint discipline: fixed-point tolerance and iteration cap (pilot: worst 24
+# iterations on a hot wrong-inertia twin, ≤ 9 everywhere else; the cap raises, and a
+# raise is graded by the standing guard clauses — never silent).
+MIDPOINT_TOL = 1e-13
+MIDPOINT_MAX_ITER = 64
 
 
 # --------------------------------------------------------------------------- #
@@ -401,16 +407,83 @@ def window_min_eig(alg: GraphAlgebra, sym: Symbol) -> float:
 
 
 # --------------------------------------------------------------------------- #
+# §9.22 — the implicit-midpoint stepper: non-quadratic H on the same partition.
+# --------------------------------------------------------------------------- #
+class HamiltonianLike(Protocol):
+    """The duck type a base law must satisfy (``Symbol`` already does): a scalar
+    ``h`` and its analytic gradient — the flow field is computed AS a gradient, so
+    the ``Symbol`` type-level guarantee ("nothing non-gradient can be smuggled")
+    survives as gradient-by-construction."""
+
+    def h(self, p: Array) -> Array: ...
+
+    def grad_h(self, p: Array) -> Array: ...
+
+
+class MidpointStepper:
+    """One implicit-midpoint dt-step of ``H = base [+ scale·H_σ]`` on the leaf {w}:
+    solve ``p⁺ = p + dt·J(w)·g((p+p⁺)/2)``, ``g = base.grad_h + scale·sym.grad_h``,
+    by fixed-point iteration from ``x₀ = p`` at pinned tolerance/cap — deterministic
+    (same floats in, same iterates out), raising ``ValueError`` on non-convergence
+    (graded by the standing guard clauses, never silent). For frozen ``w`` this is a
+    Poisson integrator on the leaf: quadratic invariants conserved exactly, O(dt²)
+    global error — and ``w`` enters only through ``J``, never as an operand, so the
+    §9.17/§9.18 partition rides this stepper as it rides any other. Batched over
+    leading dims; ``max_iters_seen`` is the bar-1 diagnostics."""
+
+    def __init__(self, alg: GraphAlgebra, w: Array, dt: float, base: HamiltonianLike,
+                 sym: Symbol | None = None, scale: float = 1.0, *,
+                 tol: float = MIDPOINT_TOL, max_iter: int = MIDPOINT_MAX_ITER):
+        self.Jt = alg.J(w).T.copy()
+        self.dt = float(dt)
+        self.base, self.sym, self.scale = base, sym, float(scale)
+        self.tol, self.max_iter = float(tol), int(max_iter)
+        self.max_iters_seen = 0
+
+    def _g(self, p: Array) -> Array:
+        g = self.base.grad_h(p)
+        if self.sym is not None:
+            g = g + self.scale * self.sym.grad_h(p)
+        return g
+
+    def __call__(self, p: Array) -> Array:
+        p = np.asarray(p, float)
+        x = p
+        for it in range(1, self.max_iter + 1):
+            x_new = p + self.dt * (self._g(0.5 * (p + x)) @ self.Jt)
+            if float(np.max(np.abs(x_new - x))) <= self.tol:
+                if it > self.max_iters_seen:
+                    self.max_iters_seen = it
+                return x_new
+            x = x_new
+        raise ValueError(
+            f"midpoint fixed-point did not converge in {self.max_iter} iterations "
+            f"(dt={self.dt}, window={getattr(self.sym, 'name', 'gap')})")
+
+
+def h0_base(alg: GraphAlgebra) -> Symbol:
+    """The algebra's own free law as a base object: ``quad(M₀, "H0")`` — lets the
+    quadratic law run through the non-quadratic code path (the bar-2 cross-check)."""
+    return quad(_m0(alg), "H0")
+
+
+# --------------------------------------------------------------------------- #
 # Words: gap – event – gap – … (events ADDITIVE: the automaton keeps being itself).
 # --------------------------------------------------------------------------- #
 def run_word(word: Sequence[Symbol], p0: Array, alg: GraphAlgebra, w: Array | None = None, *,
              dt: float = 0.01, tau_event: float = 0.5, tau_gap: float = 0.5,
-             envelope: str | None = None) -> Array:
+             envelope: str | None = None, base: HamiltonianLike | None = None) -> Array:
     """Integrate genesis ``p0`` through a word: gap, σ₁, gap, σ₂, …, gap. Events are additive
     (``H₀ + H_σ``); silence is the free flow. ``envelope="sin2"`` scales H_σ by
     sin²(π·t/τ) within each event (piecewise-constant per dt step — §9.16's treatment of
     smooth ∂H/∂t ≠ 0). Batched over leading dims of ``p0``; honors per-symbol ``duration``.
-    Returns (n_steps+1, ..., n); ``w`` (default: the algebra's ``w₀``) is read, never written."""
+    Returns (n_steps+1, ..., n); ``w`` (default: the algebra's ``w₀``) is read, never written.
+    ``base`` (§9.22) replaces ``H₀`` with a non-quadratic base law and dispatches to the
+    implicit-midpoint path — the default path is byte-identical to the recorded one."""
+    if base is not None:
+        return _run_word_base(word, p0, alg, alg.w0 if w is None else w, dt=dt,
+                              tau_event=tau_event, tau_gap=tau_gap, envelope=envelope,
+                              base=base)
     if w is None:
         w = alg.w0
     p = np.asarray(p0, float)
@@ -439,6 +512,44 @@ def run_word(word: Sequence[Symbol], p0: Array, alg: GraphAlgebra, w: Array | No
                 p = p @ phi.T + b
                 out.append(p)
         free_steps(n_gap)
+    return np.stack(out)
+
+
+def _run_word_base(word: Sequence[Symbol], p0: Array, alg: GraphAlgebra, w: Array, *,
+                   dt: float, tau_event: float, tau_gap: float,
+                   envelope: str | None, base: HamiltonianLike) -> Array:
+    """§9.22: ``run_word``'s exact schedule (same ``int(round(τ/dt))`` counts, same
+    gap–event–gap tiling, same output shape — ``window_boundaries`` indexes both) with
+    per-window ``MidpointStepper`` closures; gaps flow the base alone. ``envelope`` is
+    quadratic-scope machinery and refuses (the A4-guard honesty pattern). A solver
+    non-convergence writes ``inf`` forward — the standing guard clauses grade the
+    remaining windows as tripped; nothing is silent, and the shape survives."""
+    if envelope is not None:
+        raise ValueError("envelope shaping is quadratic-scope machinery (exact per-step "
+                         "maps); the §9.22 midpoint path refuses it rather than "
+                         "silently ignoring it")
+    p = np.asarray(p0, float)
+    out = [p]
+    n_gap = int(round(tau_gap / dt))
+    gap_step = MidpointStepper(alg, w, dt, base, None)
+    diverged = False
+
+    def steps(stepper: MidpointStepper, n: int) -> None:
+        nonlocal p, diverged
+        for _ in range(n):
+            if not diverged:
+                try:
+                    p = stepper(p)
+                except ValueError:
+                    diverged = True
+                    p = np.full_like(p, np.inf)
+            out.append(p)
+
+    steps(gap_step, n_gap)
+    for sym in word:
+        n_ev = int(round((sym.duration if sym.duration is not None else tau_event) / dt))
+        steps(MidpointStepper(alg, w, dt, base, sym), n_ev)
+        steps(gap_step, n_gap)
     return np.stack(out)
 
 

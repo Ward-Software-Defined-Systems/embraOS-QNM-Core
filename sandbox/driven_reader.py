@@ -56,6 +56,8 @@ from sandbox.graph_poisson import (  # noqa: E402
     MERIDIAN_GRAPH,
     MERIDIAN_TABLE,
     GraphAlgebra,
+    HamiltonianLike,
+    MidpointStepper,
     Symbol,
     _h0,
     load_soul,
@@ -96,38 +98,63 @@ SILENT_PAIR = ("R", "S")
 # The reader.
 # --------------------------------------------------------------------------- #
 def build_step_maps(alg: GraphAlgebra, vocab: dict[str, Symbol],
-                    w: Array | None = None) -> dict[str, tuple[Array, Array]]:
+                    w: Array | None = None,
+                    base: HamiltonianLike | None = None) -> dict:
     """The verifier's exact per-dt maps for every claimable segment kind — one expm
-    per symbol plus the gap (H₀ alone). ``w`` defaults to the verifier's charge."""
+    per symbol plus the gap (H₀ alone). ``w`` defaults to the verifier's charge.
+    ``base`` (§9.22): the maps become ``MidpointStepper`` closures constructed
+    exactly as the recorder constructs them — re-execution is bit-identical, so the
+    memory arm's 0.0 floor survives as a code-path identity (the committed numerical
+    flow of the claimed generator; at quadratic scope committed = exact)."""
     ww = alg.w0 if w is None else w
+    if base is not None:
+        maps: dict = {name: MidpointStepper(alg, ww, DT, base, sym)
+                      for name, sym in vocab.items()}
+        maps[GAP_LABEL] = MidpointStepper(alg, ww, DT, base, None)
+        return maps
     maps = {name: step_map(alg, ww, DT, sym) for name, sym in vocab.items()}
     maps[GAP_LABEL] = step_map(alg, ww, DT)
     return maps
 
 
 def predict_segment(p_start: Array, label: str, n_steps: int,
-                    maps: dict[str, tuple[Array, Array]], edges: Array,
+                    maps: dict, edges: Array,
                     gauge: Array) -> tuple[Array, Array]:
     """The memory arm's local MAC recomputation: run the exact claimed-segment map
     from the PRESENTED start for the claimed dwell; return (predicted p_end,
-    predicted Δζ in the word's own gauge)."""
-    phi, b = maps[label]
+    predicted Δζ in the word's own gauge). A §9.22 stepper map dispatches by type;
+    a verifier-side solver non-convergence grades as residual ∞ (a failure to
+    reproduce — never silent)."""
+    m = maps[label]
     p = np.array(p_start, dtype=float, copy=True)
     path = [p]
-    for _ in range(n_steps):
-        p = p @ phi.T + b
-        path.append(p)
+    if callable(m):
+        try:
+            for _ in range(n_steps):
+                p = m(p)
+                path.append(p)
+        except ValueError:
+            inf = np.full_like(p, np.inf)
+            return inf, np.full(edges.shape[0], np.inf)
+    else:
+        phi, b = m
+        for _ in range(n_steps):
+            p = p @ phi.T + b
+            path.append(p)
     seg = np.stack(path)
     return seg[-1], zeta_edges(seg, edges, p0=gauge)
 
 
 def grade_claim(traj: Array, claimed: Sequence[str], alg: GraphAlgebra,
-                vocab: dict[str, Symbol], maps: dict[str, tuple[Array, Array]], *,
-                value_ok: bool) -> dict:
+                vocab: dict[str, Symbol], maps: dict, *,
+                value_ok: bool, base: HamiltonianLike | None = None,
+                tau_law: float = TAU_LAW, tau_mem: float = TAU_MEM) -> dict:
     """Grade one claim: per claimed segment the law-arm range and the memory-arm
     residuals (r_end, r_ζ), then the boolean conjunction with the first failing
     segment and arms NAMED. ``value_ok`` is the harness-supplied value arm (the
-    sandbox God-view bit, as §9.14 graded Q)."""
+    sandbox God-view bit, as §9.14 graded Q). ``base``/``tau_*`` (§9.22): the law
+    arm evaluates the learned base in place of H₀, at the re-sized thresholds —
+    the defaults are the pinned §9.21 constants, byte-identical."""
     durs = {n: s.duration for n, s in vocab.items()}
     bounds = window_boundaries(claimed, durs)
     if bounds[-1][1] != len(traj) - 1:
@@ -141,7 +168,7 @@ def grade_claim(traj: Array, claimed: Sequence[str], alg: GraphAlgebra,
         seg = traj[t0:t1 + 1]
         surviving += int(np.all(np.isfinite(seg))
                          and float(np.max(np.abs(seg))) <= MAX_P_GUARD)
-        h = _h0(alg, seg)
+        h = _h0(alg, seg) if base is None else base.h(seg)
         if lab != GAP_LABEL:
             h = h + vocab[lab].h(seg)
         law = float(h.max() - h.min())
@@ -150,7 +177,7 @@ def grade_claim(traj: Array, claimed: Sequence[str], alg: GraphAlgebra,
         r_end = float(np.linalg.norm(seg[-1] - p_end_pred))
         r_z = float(np.linalg.norm(
             zeta_edges(seg, alg.edges, p0=gauge) - dz_pred))
-        law_ok, mem_ok = law < TAU_LAW, max(r_end, r_z) < TAU_MEM
+        law_ok, mem_ok = law < tau_law, max(r_end, r_z) < tau_mem
         segs.append({"label": lab, "law": law, "r_end": r_end, "r_zeta": r_z,
                      "law_ok": law_ok, "mem_ok": mem_ok})
         if first_fail is None and not (law_ok and mem_ok and value_ok):
