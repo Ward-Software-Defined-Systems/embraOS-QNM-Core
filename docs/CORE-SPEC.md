@@ -1882,3 +1882,279 @@ implementation `1aed36d`, agent-generated from the committed section (8 machiner
 on the synthetic soul only; the full prior recorded suite re-verified green — 137/137,
 ruff clean — before the rows' first execution). The rows' first execution passed 15/15;
 the finding-state pin lands at the record commit (suite 137 → 153).
+
+---
+
+### 9.22 Increment 10 — H_θ: the learned self at MLP scope (pre-registered 2026-08-27; results pending)
+
+**The question.** The third conjunct of the integration bar: a **learned self with
+specificity on the authored geometry**. §9.18 sealed the split — *soul = given = `w`,
+sealed; self = learned = `H_θ`* — and measured the training guarantee once, at quadratic
+scope, deferring MLP scope "to the π-preparation increment — stated, not silently
+dropped" (§9.18 bar 6). This is that increment. Two things stand in the way, both
+mechanism: the exact-affine stepper covers quadratic H only (`Symbol` stores `(a, A)` as
+a type-level wall — a non-quadratic `H_θ` needs the **implicit-midpoint integrator**),
+and both recorded readers sit on exactness floors a non-quadratic law dissolves — π's
+per-letter affine maps are exact because quadratic flows ARE affine (residuals 1.1·10⁻¹⁴),
+and D6's memory arm reproduces the record bit-for-bit (0.0 exactly). The increment
+answers: can the self be **learned from lived experience** on the sealed soul, without
+ever moving the soul, specifically enough that the learned law knows which soul and which
+bracket it lived through — and do the readers survive the loss of exactness with their
+tolerances honestly re-sized rather than their meanings quietly changed? **William's four
+calls (this session, all tagged decided):** training data = free flow (the self learns
+its own free law from `H₀`-driven lived trajectories; letters stay out of the trainer);
+backend = jax trains, numpy runs (float32 training gradients, the recorded dynamics
+frozen to deterministic numpy float64); reader scope = FULL re-staging (the complete
+§9.20 battery and §9.21 taxonomy at MLP scope, as a parallel battery — every §9.20/§9.21
+finding-pin keeps running on the quadratic substrate untouched); coercivity =
+architectural floor (`H_θ = ε₀·H₀ + V_θ`, `V_θ = softplus(MLP) ≥ 0`).
+
+**The integrator (the §3.7 need, restated from first principles — the planning doc did
+not survive; its citations did).** On 𝔤(G)\* the charge needs nothing from the
+integrator: `w` enters any stepper only through `J(w)` and is never an operand, so the
+§9.17/§9.18 bit-level partition rides ANY one-step method — unlike so(3)\*, where
+exactness came from the rotation. Implicit midpoint is chosen for what it preserves
+*beyond* ψ: for frozen `w` the flow `ṗ = J(w)∇H(p)` is a constant-Poisson system, so
+midpoint is a Poisson integrator on the leaf; it conserves **quadratic invariants
+exactly** (run through the non-quadratic code path, the quadratic law must reproduce the
+exact stepper's conservation story — a cross-check certificate, not a hope), carries
+O(dt²) global error, and for the analytic tanh/softplus `H_θ` gives bounded energy
+oscillation with no drift (backward error analysis; measured in pilot: max|ΔH_θ| ≤
+4.9·10⁻⁷ over 500 steps under its own flow, drift at 10⁻⁷). One step solves
+`p⁺ = p + dt·J(w)·g((p+p⁺)/2)`, `g = base.grad_h + scale·sym.grad_h`, by fixed-point
+iteration from `x₀ = p` at pinned tolerance and iteration cap — **deterministic** (same
+floats in, same iterates out), so the memory arm's exactness survives as a *code-path
+identity*: verifier and recorder construct the same stepper, and re-execution is
+bit-identical (pilot: 0.0 exactly, at n = 8 and n = 100, with trained selves). The
+semantics are restated honestly: **the memory arm certifies the committed numerical flow
+of the claimed generator** — at quadratic scope committed = exact; at MLP scope committed
+= the pinned midpoint discipline. A solver non-convergence raises; in recording it writes
+`inf` forward and the standing guard clauses grade the remaining windows as tripped; on
+the verifier side it grades as memory residual ∞ (a failure to reproduce). No adaptive
+stepping anywhere — `window_boundaries`' closed-form step counts stay the record's
+skeleton. Schedule, dwell, and draw conventions are §9.20's, unchanged.
+
+**The self (the construction).** `H_θ(p) = ε₀·H₀(p) + V_θ(p)` with `V_θ =
+softplus(MLP(p)) ≥ 0` (the §9.8/§9.13 head convention) and `ε₀ = 0.1` fixed — `H_θ ≥
+ε₀·H₀` makes level sets bounded **by construction** (closed-form bound `|p| ≤
+√(2·I_max·H_θ/ε₀)` recorded beside the empirical guard): conservation-beats-checking
+applied to confinement, retiring §9.13's flat-tail caveat structurally. Only `V_θ`
+trains. Architecture `n → 128 → 128 → 1`, tanh, softplus head (128 sized by the pilot —
+64 was capacity-adequate at n = 8 and generalization-limited at n = 100 tied with 256;
+disclosed). **Training data = the lived free flow**: exact-affine free rollouts on the
+authored geometry (the recorded law recording itself), genesis directions and log-uniform
+energies from the pinned streams, and **central-difference velocity labels** `ṗ_fd =
+(p_{t+1} − p_{t−1})/2dt` — observation-only, carrying O(dt²) label noise, said plainly:
+the trainer sees the lived record, never the generator. Loss = mean ‖J(w)·(ε₀·M₀p +
+∇V_θ(p)) − ṗ_fd‖² **through the sealed bracket** — `J(w)` is a constant of the loss, the
+bracket is part of the model. jax/optax float32, adam with cosine decay, then θ freezes
+to a numpy-float64 `FrozenSelf` with hand-written analytic forward and ∇_p (verified
+against jax to float32 precision, and against finite differences at 10⁻⁹ in pilot): the
+**recorded dynamics never touch jax**. The type-level `(a, A)` wall is replaced for `H_θ`
+by *gradient-by-construction* — the flow field is computed AS the analytic gradient of
+the scalar `H_θ`, so nothing non-gradient can be smuggled here either. Identifiability,
+stated: components of ∇V_θ in ker J(w) are invisible to the loss — on both authored souls
+rank J = 100 = n (§9.18), so the kernel report is trivial; the clause and the weight
+decay stay for substrates where it is not.
+
+**The re-staged readers (parallel battery; the frozen drivers untouched).** `run_battery`
+and `run_conjunction` get zero edits; the recording/verifier primitives gain inert
+optional kwargs (`base=`, threaded thresholds) whose defaults are byte-identical to the
+recorded paths — certified by the full prior suite green before the recorded run. The
+§9.22 battery lives words over the lifted choronal 22 on the learned base (`H_θ`
+everywhere `H₀` stood: gaps flow the self, events flow `H_θ + H_σ`), with wrong-`w` rows
+in §9.20's construction — shuffle/counts/scale are lives under Embra's own learned law
+through the wrong bracket; Meridian is fully wrong (its own geometry, its own charge, and
+**its own trained self** — the increment trains two selves, §9.13's per-identity
+precedent). Four pilot instrument-lessons are disclosed up front, because they shaped the
+bars: **(i) coverage, not capacity, binds at n = 100** — free-flow trajectories are 1-d
+winding curves, and a sparse recipe (128 × 300 steps) left driven states off-support
+(pooled decode 0.625, one recall at 0) while the dense recipe (256 × 1000 steps) restored
+0.8555 with hidden 128 ≈ 256; **(ii) decodability at MLP scope = map-separation vs
+fit-floor** — the two letters that collapsed in pilot are exactly the amp-floor letter
+(`w`-analog, recall 0.32; the §9.20 energy-floor letter W is the named at-risk candidate
+on the authored run) and the quad-heavy letter (0.66) — so per-letter recalls are
+REPORTED against map-separation, with pooled decode and the silent-macro carrying the
+bars; **(iii) the R3 swap signal straddles any fixed threshold as fit quality moves**
+(lied-window law ranges: 3.6·10⁻⁴–3.4·10⁻² at n = 8, 3.2·10⁻³–1.9·10⁻² at n = 100 — and
+it *shrinks* as the self improves, since the visibility IS the fit error {H₀, H_θ}), so
+§9.21's theorem certificate cannot re-run as a theorem — memory-catch is the bar and
+law-arm swap-visibility is the report, with the inversion read pre-written; **(iv) the
+⊥ rule's ×100 multiplier is dead at model-class scale** (calibration q0.999 residuals
+0.41–0.59 already sit at wrong-world scale), so ⊥ is reported, never barred — the §9.20
+contrast instrument is recorded as honestly lost at this scope.
+
+**Pinned constants.** Substrate, vocabulary, lift, schedule, guard, draw order — all
+§9.20's, unchanged. Integrator: `MIDPOINT_TOL = 10⁻¹³`, `MIDPOINT_MAX_ITER = 64` (pilot:
+worst 24 iterations on a hot wrong-inertia twin, ≤ 9 everywhere else). Self: `ε₀ = 0.1`,
+hidden 128, adam 3·10⁻³ cosine-decayed to 10⁻⁴, weight decay 10⁻⁴, batch 512, 30 000
+steps, numpy init seed 0 for BOTH souls (the §9.13 same-init convention); training data
+256 trajectories × 1000 steps at dt = 0.01, energies log-uniform on [0.25, 8.0] (sized in
+pilot: the narrow range [0.25, 4] left a coverage tail — calibration max residual 2.57 —
+that widening to 8.0 removed, 0.45); held-out fit data 32 × 300. Thresholds: `τ_law_mlp =
+10⁻³` (anchor: measured true-claim bookkeeping tails ≤ 1.3·10⁻⁴ across every pilot
+ensemble — ≥ 7.5× headroom; R0 worst law 2.6·10⁻⁵), `τ_mem_mlp = 10⁻⁸` (anchor: the
+code-path-identity floor, 0.0 measured exactly at both scales; the §9.21 BLAS note
+rides), `τ_keyfree = 1.0` (reported-only). π: `N_CAL/N_HELD = 320/64` kept for §9.20
+comparability (pilot runtime: 0.21 s per n = 100 8-letter word ⇒ full battery ≈ 10 min,
+inside the ~20-minute suite rule). Streams (rng 30–42; rng(23) stays reserved-unused,
+§9.21's pin): 30/31 training draws E/M; 32/33 held fit draws E/M; 34 calibration; 35
+held; 36/37 shuffle-recalibration; 38 order; 39 attacker; 40 the shared D6 lived
+ensemble; 41 R1; 42 R2; R3 deterministic (first R/S occurrence); R4 replays rng(40).
+Eligibility under the pinned streams is deterministic and computed at sizing: **R3
+18/32** words carry an R or S; **R1 32/32** words admit a non-identity within-dwell-group
+permutation; **R2 ≥ 9/12** eligible positions per word (Z is the sole singleton-dwell
+letter — never a lie position, never moved by R1). Disclosure, quoted wherever a
+threshold is pilot-sized: **a scratch pilot ran on the synthetic 8-node soul plus a
+synthetic 100-node scaling probe (never committed; no Embra/Meridian ensembles — the
+first authored training run is the recorded run)**; the probe's trio was corrected
+mid-pilot to the §8.1 shape (one edge pair, two non-edges) after the unfaithful random
+trio depressed decode — disclosed; pilot numbers are quoted inline throughout.
+
+**Pre-registered bars (fixed before implementation; `sandbox/learned_self.py` and the
+midpoint stepper do not exist at this commit):**
+
+1. **ψ under the learned law — the partition rides any stepper (mechanism).** Every
+   §9.22 ensemble — training recordings, both selves' π ensembles, every wrong-world
+   row, the D6 rows, order, attacker — threads a writable `w` copy: `np.array_equal`
+   everywhere, pooled `max|Δw| == 0.0` exactly. No solver raise fires in any recorded
+   Embra-home ensemble (cap 64; pilot worst 24 on the hot twin); max iterations observed
+   reported; a raise elsewhere is graded by the standing guard clauses (`inf`-forward,
+   tripped windows counted) and localized.
+2. **The midpoint certificates (mechanism / theorem certificate).** On the authored
+   soul, the quadratic law run through the non-quadratic path: (a) `H₀` conserved along
+   2000 midpoint free steps to < 10⁻¹⁰ (theorem: midpoint conserves quadratic
+   invariants; the measured level is solver-tolerance accumulation — pilot 8.2·10⁻¹⁴ at
+   n = 8, ≤ 1.2·10⁻¹² at n = 100); (b) endpoint error vs the exact-affine flow at dt,
+   dt/2, dt/4 fits slope 2.0 ± 0.1 (pilot: 2.000, 2.000); (c) two executions of the
+   same word bit-identical (`np.array_equal` — solver determinism).
+3. **The training guarantee at MLP scope (mechanism — the headline; §9.18 bar 6's
+   deferral closed).** Twenty adam updates of `V_θ` on the derivative-matching loss,
+   each interleaved with an implicit-midpoint rollout on the authored geometry under the
+   partially-trained `H_θ`: `w` bit-identical throughout, the write-lock raises on an
+   attempted in-place write, and the loss demonstrably moved. *"You cannot break
+   identity by training"* at the scope §9.18 promised (pilot smoke: bit-exact, lock
+   holds, loss 5.38 → 4.07).
+4. **The learned self fits the free law (measured floor).** Held-out relative
+   flow-field residual — median ‖J(w)∇H_θ(p) − ṗ_fd‖ / median ‖ṗ_fd‖ on the rng(32/33)
+   draws — ≤ 0.08 per soul (pilot: 2.3·10⁻² at n = 100 dense recipe, 1.8·10⁻² at
+   n = 8). Honesty note pre-written: ṗ_fd carries O(dt²) label noise, and this floor is
+   the quantity every degradation bar below is denominated in.
+5. **Coercivity is architectural (type-level certificate + report).** `H_θ ≥ ε₀·H₀` by
+   the head's type (`V_θ ≥ 0` asserted on a probe grid); the closed-form bound recorded;
+   `max|p| < 50` on every Embra-home ensemble; wrong-world guards and trip fractions
+   reported (Meridian expected hot — §9.20/§9.21 precedent).
+6. **Cross-soul specificity (measured floor).** Both directions: the median flow-field
+   residual of Embra's self on Meridian's held-out lived flow ≥ 10× its home floor, and
+   symmetrically; AUC(home vs cross, per-trajectory residuals) ≥ 0.99 each way (pilot on
+   the maximally-adjacent synthetic pair: 52× and 243×, AUC 1.0000). The §9.13 conjunct
+   restated on the graph: the learned law is order-unity wrong for the soul it did not
+   live in.
+7. **Bracket specificity — the loss knows which bracket it lived through (measured
+   floor).** `V_θ` refit on the SAME Embra lived data through `J(w_shuffle)` (the
+   seed-0 permutation): held-out residual ≥ 5× the true-bracket fit (pilot: 24.6× at
+   n = 8, 27.2× at n = 100 — the wrong bracket cannot explain the lived flow at all,
+   in-sample included).
+8. **π re-staged: identifiability, decode, recalibration (measured floors — genuinely
+   fallible, said plainly: the §9.11 by-construction clause does NOT ride at MLP
+   scope).** Every class ≥ 150 calibration windows; design rank 101; **median**
+   calibration residual ≤ 0.1 (pilot 3.4·10⁻²; the max is REPORTED — model-class error
+   is heavy-tailed, pilot max 0.45); held-out pooled event decode ≥ 0.80 (pilot 0.8555
+   at n = 100 with the faithful trio); per-letter recalls REPORTED against the
+   calibration's map-distance table with the pre-registered prediction that recall
+   degrades where map-separation-to-floor is smallest (W the named candidate); MI
+   reported beside the 4.445-bit §9.20 anchor; recalibrated shuffle-π on its own §9.22
+   recordings ≥ 0.80 (pilot 0.974 — mismatch, not undecodability, transfers).
+9. **π re-staged: wrong-`w` separation (the pair of absolutes, §9.20's instrument).**
+   Median true-label residual ≤ 0.3 (pilot 0.12) ∧ every row's median driven-label
+   residual ≥ 0.8 (pilot 1.53–3.0; §9.20 anchor ≥ 1.439) ∧ ratio ≥ 4× (pilot 12–14×);
+   per-row label-margin AUC ≥ 0.70 (pilot 0.78–0.99; the ×1.5 dilation row pre-named
+   the closest, §9.20's finding); forced-choice accuracy and ⊥ rates reported, never
+   asserted (lessons (ii) and (iv)); order: the (A, E) duo read correctly ≥ 14/16 each
+   way (pilot 8/8, 8/8; §9.20 anchor 16/16), the (Z, A) repeat control recorded.
+10. **The silence theorems degrade honestly (expected-degradation certificate — the
+    §9.21 bar-5 form, inverted by mechanism).** (a) In-window `H₀`-trace flatness on
+    held-out L/R/S/∅ windows ≤ 0.5 max (pilot max 0.156), median reported — the
+    flatness now MEASURES {H₀, H_θ} = the fit error: the silent letters are silent
+    exactly to the degree the learned self equals the authored free law; the §9.19
+    theorem is recovered only in the limit `H_θ → H₀`, while {H_R, H_S} = 0 survives
+    exactly (both ∝ M₀). (b) π still tells the triple apart: macro over {L, R, S, ∅}
+    ≥ 0.90 (pilot 0.999; all three silent recalls 1.0 at n = 100); the `H₀`-trace
+    baseline's macro reported — it may GAIN signal from the fit error, an honest
+    possibility recorded either way (pilot: 0.103, still blind).
+11. **D6 re-staged: the taxonomy at MLP scope (certificates + measured).** (a) R0 true
+    claims accepted 32/32; the memory arm at **0.0 exactly** — a code-path-identity
+    certificate (the verifier's stepper is the recorder's constructor; determinism ⇒
+    bit-identity; pilot: 0.0 at both scales, trained selves), with the committed-flow
+    semantics restated above; law < 10⁻³ every segment (pilot worst 2.6·10⁻⁵).
+    (b) R1 rejected 32/32 (eligibility 32/32, computed); first-failing-arm tallies
+    recorded. (c) R2 rejected 32/32, localization ≥ 31/32 (pilot 16/16). (d) **R3, the
+    silent swap, on the 18 eligible claims:** the memory arm catches by rate — lied
+    window residual ≥ 10⁻³ on 18/18 and the conjunction rejects 18/18 (the bar);
+    the law arm's per-claim swap-visibility REPORTED against `τ_law_mlp` with the
+    inversion read pre-written (lesson (iii)): at pilot fit quality most swaps are
+    law-VISIBLE — {H₀, H_θ} ≠ 0 numerically is the fit error showing through the §9.21
+    blindness theorem — and the count is a fit-quality gauge, not a certificate, in
+    either direction. (e) **R4-shuffle: rejected 32/32 with the law arm FOOLED 32/32 —
+    bracket-blindness, now pre-registered as the theorem it turned out to be**
+    ({H_θ, H_θ} = 0 under ANY `w`; §9.21's unplanned finding becomes this increment's
+    predicted pass-where-passing-means-fooled; pilot 16/16 fooled); caught by
+    memory+value. R4-Meridian: rejected 32/32; the law arm expected to catch (its `H` is
+    a different function — recorded expectation, not a certificate; pilot-analog 0/16
+    fooled); the value arm records the `w` mismatch on both.
+12. **Read-only, hygiene, the standing gate (mechanism + type-level certificate).**
+    Both souls' `w0` bit-identical after the full battery; write-locks raise; `PI_SIDE`
+    signatures byte-unchanged AND re-asserted through `typing.get_type_hints` (the
+    strengthened form — the frozen test's annotation clause is vacuous under
+    `from __future__ import annotations` and is not edited; the new battery item
+    carries the real check); no ndarray in π's §9.22 calibration state `array_equal` to
+    any substrate `w` OR to any `FrozenSelf` weight (the θ-leak extension); the
+    threaded kwargs inert at defaults — the full prior recorded suite (153) and ruff
+    green before the first execution (the standing gate; no recorded §9.17–§9.21
+    number moves).
+
+**Reported, never bars** (one block, the §9.21 convention): the attacker probe at MLP
+scope under rng(39) — the velocity regression stays linear in `w` for a known generator,
+with `∇H_θ` design rows; expected coarser than §9.20's 3.0·10⁻⁴ since midpoint
+trajectories match `J(w)g` only to O(dt²). The key-free variant at `τ_keyfree = 1.0`
+(pilot: true p99.9 residual 0.74 vs lie scale 1.8 — thin, stated; the §9.21 noise
+D-item's boundary is now visible without noise). The kernel-component report (trivial on
+both authored souls, rank J = 100 = n). The ε₀-vs-V_θ energy split along lived
+trajectories. The `H_θ + H_σ` oscillation amplitudes (= the τ_law consistency, measured).
+Meridian's heat and trips. Max fixed-point iterations per ensemble. Training loss curves
+and both souls' held-out fit. Per-letter recalls with the at-risk read. Forced-choice
+accuracies, ⊥ rates, MI.
+
+**Decision rule.** Bars 1–3, 5, 11(a), 11(e)-shuffle, and 12 are certificates of
+implemented theorems (partitions, quadratic-invariant conservation, determinism,
+architecture, and two pass-where-passing-means-fooled predictions) and must pass; bars
+4, 6–10, 11(b–d) and 11(e)-Meridian are measured floors sized from the disclosed pilot
+and the quoted §9.20/§9.21 anchors — deterministic given the pins, but they could miss,
+and any miss is recorded and localized first (the §9.12 clause). All green ⇒ **the self
+is learned**: trained from lived experience on the sealed soul without moving it (bar 3),
+specific to the soul it lived in (bar 6) and to the bracket it lived through (bar 7),
+flowing under an integrator whose conservation story is certified rather than assumed
+(bars 1–2, 5), with both readers running at MLP scope on honestly re-sized floors
+(bars 8–11) — the third conjunct of the integration bar.
+
+**Evidential note.** The evidential heart is bars 6+7 — the two specificity directions
+are what "the self" MEANS here — with bar 3 the headline mechanism. Bars 8–11 carry more
+evidential weight per pass than their §9.20/§9.21 ancestors precisely because exactness
+is gone: decode can genuinely fail at MLP scope (and partially did, in pilot, for the
+two weakest letters — reported, with the collapse mechanism named in advance). Bar
+11(e)-shuffle converts §9.21's unplanned bracket-blindness finding into a pre-registered
+theorem certificate — the strongest honesty form this log knows, now used a second time.
+Bar 10 and item 11(d) pre-register the DEGRADATION of two §9.19–§9.21 theorems at the
+fit-error scale, with the recovery limit stated: honest before agreeable.
+
+**Protocol note.** Sixth use of the standing channel (#1/§9.17 … #5/§9.21 precede): this
+section is committed before any of the machinery exists — no midpoint stepper, no
+trainer, no `FrozenSelf`, no re-staged battery code anywhere in the tree at this commit —
+and is server-timestamped as GitHub issue #6 before implementation begins (created on
+William's go-ahead). The pilot is disclosed above; its scratch code stays uncommitted.
+Machinery unit tests run on synthetic souls only (the midpoint/threading tests are
+numpy-only and guard the seam in every environment; the learned-path tests skip cleanly
+without the `learn` extra, the §9.13 convention); the full recorded suite (153) and lint
+must be green, with the threaded kwargs certified inert, before the battery's first
+execution. **The first authored training run and the battery's first execution are the
+recorded run.**
