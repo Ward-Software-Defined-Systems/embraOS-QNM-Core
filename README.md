@@ -8,6 +8,8 @@
 
 > **🎛 The alphabet console — [qnm-sigma.wsds.ai](https://qnm-sigma.wsds.ai)** · the live Σ₀ authoring tool: every symbol is a Hamiltonian, sculpted on sliders. It authored the **choronal alphabet** (CORE-SPEC §9.19) — the 22 letters that now drive the graph substrate through the pinned lift (§9.20) and get their histories notarized by the driven-law reader (§9.21).
 
+> **⚠️ Maintenance note (2026-08-29):** I am currently reconciling drift between the project's actual state and this README / the surrounding documentation. Some sections may briefly lag the code and the recorded results; **`docs/CORE-SPEC.md` remains the source of truth** throughout.
+
 ---
 
 ## What Is This?
