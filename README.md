@@ -1,3 +1,10 @@
+> [!WARNING]
+> **Experimental Integration Branch (`phase2-qnm`) — Unstable Prototype · Not for Production Use**
+>
+> This branch tracks the experimental reference-math and golden-fixture bridge supporting the prototype `embraOS-QNM-Core` Rust integration in **[embraOS (`phase2-qnm`)](https://github.com/Ward-Software-Defined-Systems/embraOS/tree/phase2-qnm)** — coupling the Dani–Mainkar Lie–Poisson symplectic core with `embra-qnmd`, the 3-stratum temporal multigraph, and Graph-JEPA pre-flight safety gates.
+>
+> **It is unstable and under active research and cross-repository development. Do not use this branch to build or deploy operational **[embraOS](https://github.com/Ward-Software-Defined-Systems/embraOS)** appliances.** For the primary reference specification and research codebase, see the `main` branch (`docs/CORE-SPEC.md`).
+
 <p align="center">
   <img src="assets/embraos-qnm-core-banner.png" alt="embraOS-QNM-Core — identity as a conserved charge of the dynamics" width="100%">
 </p>
