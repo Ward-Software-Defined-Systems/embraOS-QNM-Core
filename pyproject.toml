@@ -3,9 +3,8 @@ name = "embraos-qnm-core"
 version = "0.5.0"
 description = "embraOS-QNM-Core — a custom, non-LLM core whose identity ψ is a conserved charge of its own dynamics. Formal spec (one falsifiable theorem) + a runnable, tested sandbox: the replica test, dynamical identity, a learned H_θ, the conjunction reader, holonomy ζ = memory, the so(3)* Casimir toy — identity survives input — and the 𝔤(G)* lift with sealed authored genesis: the identity graph becomes the bracket, ψ = w exactly."
 readme = "README.md"
-# Pinned below 3.13: system Python (3.14) is ahead of stable scientific wheels.
-# uv provisions 3.12 (see .python-version).
-requires-python = ">=3.11,<3.13"
+# Aligned with host Python 3.14.4 (prebuilt cp314 wheels available across core + learn stack).
+requires-python = ">=3.12,<3.15"
 authors = [{ name = "William Ward", email = "william@wsds.io" }]
 dependencies = [
     "numpy>=1.26",
@@ -39,7 +38,7 @@ addopts = "-q"
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
