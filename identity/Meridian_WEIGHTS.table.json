@@ -1,6 +1,8 @@
 {
   "_comment": [
     "Meridian weight table (D4) — the counter-identity's authored charge values.",
+    "INVENTORY STATUS: Phase-3 inventory — authored, sealed for discrimination benchmarks,",
+    "behavioral consequence untested (see docs/PROJECT-AUDIT-RERAIL.md R4).",
     "STATUS: DRAFT (Claude, 2026-07-30) — pending William's review, per the established",
     "Meridian workflow (drafted per Meridian's own internal logic, not tuned against Embra:",
     "the counter-identity must be a fair opponent, coherent in its own terms).",

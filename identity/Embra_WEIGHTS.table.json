@@ -1,8 +1,9 @@
 {
   "_comment": [
     "Embra weight table (D4) — the authored identity content that becomes the sealed charge.",
-    "STATUS: AUTHORED — weights filled by Embra, 2026-07-30. The loader (increment 6) will",
-    "accept this table.",
+    "STATUS: AUTHORED — drafted in an Embra-persona LLM session (2026-07-30) and accepted/frozen",
+    "by William. Phase-3 inventory — authored, sealed, behavioral consequence untested (see",
+    "docs/PROJECT-AUDIT-RERAIL.md F2, R3, R4). The loader (increment 6) accepts this table.",
     "",
     "SEMANTICS — what these numbers ARE:",
     "  w_e (the sealed genesis charge on edge e) = SUM over e's relation triples of",

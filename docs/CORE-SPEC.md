@@ -32,8 +32,11 @@ specific to its soul and its bracket, under a new implicit-midpoint integrator, 
 readers re-staged at MLP scope on honestly re-sized floors (§9.22 — 10 of 12 bars, every
 certificate; two measured-floor misses recorded as the finding, the §9.12 practice).
 Pre-registrations are server-timestamped (GitHub issues #1–#6) before implementation.
-`P_ψ` stands reduced to the firewall at the non-Hamiltonian boundary; the `n + m`
-authoring act is the last integration-bar conjunct.
+`P_ψ` stands reduced to the firewall at the non-Hamiltonian boundary; roadmap sequencing
+and the Phase-1 finish line (including the fifth behavioral survival conjunct under
+William's 2026-12-31 D-1 Option B call, and R6 gating of the `n + m` authoring act) are
+governed by [`../PHASE-MAP.md`](../PHASE-MAP.md) (see §9.23 and
+[`PROJECT-AUDIT-RERAIL.md`](PROJECT-AUDIT-RERAIL.md)).
 Pairs with the runnable sandbox (`uv run python -m sandbox.demo`, `sandbox.demo_phase2`,
 `sandbox.demo_casimir`, `sandbox.demo_graph_poisson`, `sandbox.demo_genesis`,
 `sandbox.demo_alphabet`, `sandbox.demo_readout`, `sandbox.demo_driven_reader`, and
@@ -41,8 +44,18 @@ Pairs with the runnable sandbox (`uv run python -m sandbox.demo`, `sandbox.demo_
 Written to be *falsifiable*: every numeric claim is checked, and the one theorem (§6) is stated so
 it could be wrong.
 
+> **Proven Mechanism vs. Untested Thesis (2026-12-31 audit relabel, R4).** Increments 1–10
+> certify **mechanism**: conservation of the parameter block `ψ = w` by state partition,
+> replica / system identification, tamper-evident history verification (`D6`), and
+> non-destructive `H_θ` learnability with cross-charge (`43× / 22×`) and cross-bracket
+> (`18×`) specificity. **Behavioral identity/soul survival under pressure, authored
+> weight-rationale consequence, and an on-substrate emission ("voice") stream have not yet
+> been tested.** Conserved `ψ = w` is the *precondition* for identity surviving, not the
+> phenomenon.
+
 > **Register.** §1–§6 are the contribution (the object and its one load-bearing
 > theorem). §7 is the phase-one demonstration. §8 is honest scope and open forks.
+> Mechanism vs. thesis vocabulary is governed by [`GLOSSARY.md`](GLOSSARY.md) (R5).
 > The 1999 5D geometry ([Embra-5D-Framework](https://github.com/Ward-Software-Defined-Systems/Embra-5D-Framework))
 > is *motivation*, fenced and non-load-bearing — the spec stands on §1–§6 alone.
 
@@ -799,7 +812,9 @@ medians were pre-registered. Recorded, not re-drawn. The trip marks a near-antip
 with a large but **unaliased** step (1.116 ≪ 2π, the formula's actual wrap); the word's
 recorded ζ is exact for the recorded polyline — the certificate is conservative by design.
 
-**Read, and the gate decision.** On this bracket, identity survives input *by construction*:
+**Read, and the gate decision.** On this bracket, the Casimir charge ψ is unreachable by
+Hamiltonian input *by construction* (the mechanical precondition for survival, not yet
+behavioral survival under pressure — see §9.23 / R4):
 ψ is exact under arbitrary words of non-commuting, non-isometric Hamiltonian events — including
 smoothly modulated ones — while the identity's own law (`H₀`-conservation) is destroyed by the
 same input, and the boundary of the guarantee is exactly where the theorem says (`†`,
@@ -1397,7 +1412,16 @@ windows, grading the three-way conjunction against a false-history replica) is i
 and the energy-trace *baseline* inside bar 4 is a control, not D6. Language stays deferred
 (§8): π emits letters of the driving alphabet plus silence, not meanings.
 
-**The construction (each choice tagged; "decided" = William's call, this session).**
+> **Erratum — Scope & Unbuilt Emission Channel (recorded 2026-12-31; `PROJECT-AUDIT-RERAIL.md` F1, R2).**
+> The increment-7 closing handoff framed π around two candidate shapes: (1) a
+> *concept-activation emission channel* (free-flow and driven utterance streams testing
+> whether authored topology/weights shape behavioral output) and (2) an *input-word
+> decoder* reading the driving letters back out of arena windows. This section pre-registered
+> and built **shape (2) only** (π decodes which driving letter of Σ explains each window).
+> Shape (1) — the emission / "voice" channel — **was not built here and remains OPEN**
+> (scheduled as the Phase-1 D-1 Option B gate in [`../PHASE-MAP.md`](../PHASE-MAP.md)).
+
+**The construction (each choice tagged; "decided" = plan-approved via ExitPlanMode, agent-recommended; calibration/held-out sizings finalized pre-commit — provenance repaired 2026-12-31 per R3).**
 
 - **Vocabulary (decided): the lifted choronal alphabet.** The frozen 22-row file
   (`docs/alphabet_choronal.json`, sha256 `5de07ba5…47973`, byte-identical since `0540751`)
@@ -1702,8 +1726,9 @@ graded as the restored three-way conjunction
 
 against **replicas claiming a false history**. The claimant is maximally charitable on the
 old axes: rows R1–R3 are true Embra worldlines — the value arm passes bit-exact by
-construction — with lying labels; the new adversarial axis is history alone. William's
-three calls (this session): the four-row taxonomy + stated bounds; memory arm =
+construction — with lying labels; the new adversarial axis is history alone. Three
+plan-approved design choices (ExitPlanMode, agent-recommended — provenance repaired
+2026-12-31 per R3): the four-row taxonomy + stated bounds; memory arm =
 verifier-side exact local prediction with the key-free π-variant reported; boolean
 conjunction with margins reported.
 
@@ -1840,7 +1865,7 @@ and O(1) — a barred AUC here would be §9.16-column theater, not §9.12-column
 #4/§9.20 precede): this section is committed before `sandbox/driven_reader.py` exists —
 no reader, claim-construction, or grading code exists anywhere in the tree at this
 commit — and is server-timestamped as GitHub issue #5 before implementation begins
-(created on William's session instruction — the standing go-ahead, the #1/#2 precedent).
+(created on session plan-approval go-ahead — the #1/#2 precedent).
 No pilot ran and none is needed: every threshold is sized from §9.20's recorded anchors,
 quoted inline. Machinery unit tests run on synthetic souls only; the full recorded suite
 (137) and lint must be green before the row-grading's first execution. **The first
@@ -1890,7 +1915,7 @@ grades values and line integrals; a time-warped true history remains out of scop
 construction.
 
 **Executed as declared (recorded 2026-08-27):** pre-registration `7603cb4` → GitHub
-issue #5 (created on William's session instruction — the standing go-ahead) →
+issue #5 (created on session plan-approval go-ahead) →
 implementation `1aed36d`, agent-generated from the committed section (8 machinery tests
 on the synthetic soul only; the full prior recorded suite re-verified green — 137/137,
 ruff clean — before the rows' first execution). The rows' first execution passed 15/15;
@@ -1913,8 +1938,9 @@ and D6's memory arm reproduces the record bit-for-bit (0.0 exactly). The increme
 answers: can the self be **learned from lived experience** on the sealed soul, without
 ever moving the soul, specifically enough that the learned law knows which soul and which
 bracket it lived through — and do the readers survive the loss of exactness with their
-tolerances honestly re-sized rather than their meanings quietly changed? **William's four
-calls (this session, all tagged decided):** training data = free flow (the self learns
+tolerances honestly re-sized rather than their meanings quietly changed? **Four
+plan-approved design choices (ExitPlanMode, agent-recommended; pilot-sized constants
+finalized at pre-registration — provenance repaired 2026-12-31 per R3):** training data = free flow (the self learns
 its own free law from `H₀`-driven lived trajectories; letters stay out of the trainer);
 backend = jax trains, numpy runs (float32 training gradients, the recorded dynamics
 frozen to deterministic numpy float64); reader scope = FULL re-staging (the complete
@@ -2164,7 +2190,7 @@ fit-error scale, with the recovery limit stated: honest before agreeable.
 section is committed before any of the machinery exists — no midpoint stepper, no
 trainer, no `FrozenSelf`, no re-staged battery code anywhere in the tree at this commit —
 and is server-timestamped as GitHub issue #6 before implementation begins (created on
-William's go-ahead). The pilot is disclosed above; its scratch code stays uncommitted.
+session plan-approval go-ahead). The pilot is disclosed above; its scratch code stays uncommitted.
 Machinery unit tests run on synthetic souls only (the midpoint/threading tests are
 numpy-only and guard the seam in every environment; the learned-path tests skip cleanly
 without the `learn` extra, the §9.13 convention); the full recorded suite (153) and lint
@@ -2234,7 +2260,7 @@ to 4.98·10⁻⁴ (coarser than §9.20's 3.0·10⁻⁴, as the O(dt²) mismatch 
 MI 3.00 of 3.16 bits; runtime 700 s (the 320/64 comparability rule met).
 
 **Executed as declared (recorded 2026-08-27):** pre-registration `5698165` → GitHub
-issue #6 (created on William's session go-ahead) → machinery `0e89b1f` (the stepper
+issue #6 (created on session plan-approval go-ahead) → machinery `0e89b1f` (the stepper
 seam + inert threading + `learned_self.py`; 20 machinery tests on synthetic souls only;
 the full prior recorded suite re-verified green — 153/153, ruff clean — with the
 battery unexecuted) → one machinery-phase fix, disclosed (`6dc108c`: a static
@@ -2246,3 +2272,35 @@ battery's first execution: 10 of 12 bars passed; the two misses recorded above, 
 the decision rule** → the recorded-state pins land at the record commit (suite
 153 → 186; the two missed clauses are pinned as recorded negatives with their
 pre-registered constants unchanged — nothing silently re-sized).
+
+---
+
+### 9.23 Audit & Re-Railing Addendum (recorded 2026-12-31)
+
+Following increment 10 (`v0.5.0`), an independent container reproduction and transcript
+audit ([`PROJECT-AUDIT-RERAIL.md`](PROJECT-AUDIT-RERAIL.md)) verified every recorded
+battery, pre-registration timestamp (issues #1–#6), and §9.22 retraining run end-to-end
+(confirming zero confabulated or altered numbers, with both §9.22 misses reproducing as
+recorded), while identifying seven framing, provenance, and roadmap-drift findings
+(`F1`–`F7`). On `2026-12-31`, William adopted corrections `R1`–`R8`:
+
+1. **Roadmap authority (`R1`, `R6`, `R7`, `D-1 = Option B`):** [`../PHASE-MAP.md`](../PHASE-MAP.md)
+   governs sequencing. Per William's explicit `D-1 = Option B` decision (`2026-12-31`),
+   Phase 1 adds a fifth finish-line conjunct on this substrate — an arena emission
+   quantizer (`Appendix A.1`) and the falsifiable *"charge/topology shapes the emission
+   stream"* Embra-vs-Meridian bar (`Appendix A.2`) — before Phase 1 closes. Per `R6`,
+   further content authoring (including the `n + m` graph-substrate alphabet act) is gated
+   until a pre-registered behavioral consumer bar requires it.
+2. **Unbuilt emission channel stated (`R2`):** §9.20's `π` decodes driving *input* letters
+   only; the concept-activation emission channel discussed at the close of increment 7 was
+   not built in §9.20 and is explicitly recorded as **OPEN** above.
+3. **Provenance & bar-composition clarity (`R3`, `F3`, `R4`):** In-section tags in
+   §9.20–§9.22 are repaired above to distinguish quotable William calls (such as the
+   `2026-07-30` `π`-before-`D6` ordering) from `ExitPlanMode` approvals of
+   agent-recommended plans. Across increments 4–9, green streaks combine theorem /
+   construction certificates with pilot-sized floors; when genuinely fallible MLP-scope
+   floors arrived in §9.22, misses appeared immediately and were kept.
+4. **Register fence (`R5`):** Mechanism vs. thesis vocabulary is codified in
+   [`GLOSSARY.md`](GLOSSARY.md); existing Python identifiers (`load_soul`, `FrozenSelf`,
+   `train_self`, `_genesis`, `_lived_words`) are grandfathered to keep all recorded tests
+   and `golden_v1` fixtures untouched.

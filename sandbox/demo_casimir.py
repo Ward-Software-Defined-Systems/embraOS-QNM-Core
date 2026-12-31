@@ -168,7 +168,7 @@ def main() -> dict:
           f"(exact for the map: 1−(1−γ·dt)^(2n) = {1 - (1 - 0.5 * 0.01) ** 100:.4f}; "
           f"continuum {1 - np.exp(-0.5):.4f})   without = {b5['psi_change_without']:.1e}")
     print("-" * 74)
-    print("  VERDICT: input arrives and identity survives it — ψ is exact under every")
+    print("  VERDICT: input arrives and the Casimir charge is unreachable by construction —")
     print("  word (and smooth envelopes) while the law H₀ breaks at every event; the")
     print("  replica test holds with Σ active; ζ records the words lived, order included;")
     print("  † marks the exact Hamiltonian boundary. §8's leading candidate is VIABLE at")
